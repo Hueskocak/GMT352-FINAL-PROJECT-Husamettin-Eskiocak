@@ -1,0 +1,38 @@
+ #  |                           test                            | expected |                                   outcome                                    
+----+-----------------------------------------------------------+----------+------------------------------------------------------------------------------
+  1 | Assessment scenario differs from its run                  | rejected | PASS: insert or update on table "exposure_assessment" violates foreign key c
+  2 | Result scenario differs from its assessment               | rejected | PASS: insert or update on table "exposure_result" violates foreign key const
+  3 | Configuration calibrated on a WHO run                     | rejected | PASS: insert or update on table "config_version" violates foreign key constr
+  4 | Configuration with half a baseline key                    | rejected | PASS: insert or update on table "config_version" violates foreign key constr
+  5 | Configuration calibrated on an END run                    | accepted | PASS
+  6 | Valid combined result: E 600, B 360, U 40 of 1,000        | accepted | PASS
+  7 | E + B + U does not equal the ward total                   | rejected | PASS: BR-11: E + B + U (950) differs from ward total (1000) for assessment 2
+  8 | Upper bound is not E + U                                  | rejected | PASS: new row for relation "exposure_result" violates check constraint "expo
+  9 | Multiple-source counts on a single-source row             | rejected | PASS: new row for relation "exposure_result" violates check constraint "expo
+ 10 | Multiple-source minimum above confirmed exposure          | rejected | PASS: new row for relation "exposure_result" violates check constraint "expo
+ 11 | Missing score without a reason                            | rejected | PASS: new row for relation "priority_assessment" violates check constraint "
+ 12 | Score above 100                                           | rejected | PASS: new row for relation "priority_assessment" violates check constraint "
+ 13 | Score without a configuration                             | rejected | PASS: new row for relation "priority_assessment" violates check constraint "
+ 14 | Valid official score with lower-confidence label          | accepted | PASS
+ 15 | First proposal version                                    | accepted | PASS
+ 16 | Negative cost                                             | rejected | PASS: new row for relation "mitigation_proposal" violates check constraint "
+ 17 | Revision of a proposal that was not returned for revision | rejected | PASS: Only a proposal returned for revision can be resubmitted (parent statu
+ 18 | Decision with two targets                                 | rejected | PASS: new row for relation "decision" violates check constraint "decision_ch
+ 19 | Decision without a target                                 | rejected | PASS: new row for relation "decision" violates check constraint "decision_ch
+ 20 | Planner approves their own proposal                       | rejected | PASS: BR-48/BR-62: planner_1 cannot review their own submission
+ 21 | Publication without a public justification                | rejected | PASS: new row for relation "decision" violates check constraint "decision_ch
+ 22 | Independent revision request                              | accepted | PASS
+ 23 | Second decision on the same proposal version              | rejected | PASS: duplicate key value violates unique constraint "decision_proposal_id_k
+ 24 | Revision after a revision request                         | accepted | PASS
+ 25 | Planner approves their own weight change                  | rejected | PASS: BR-48/BR-62: planner_1 cannot review their own submission
+ 26 | Verified complaint                                        | accepted | PASS
+ 27 | Unverified complaint                                      | rejected | PASS: new row for relation "citizen_complaint" violates check constraint "ci
+ 28 | Duplicate report of the same event by the same person     | rejected | PASS: duplicate key value violates unique constraint "citizen_complaint_even
+ 29 | Closed complaint without an outcome                       | rejected | PASS: new row for relation "citizen_complaint" violates check constraint "ci
+(29 rows)
+
+ passed | failed 
+--------+--------
+     29 |      0
+(1 row)
+

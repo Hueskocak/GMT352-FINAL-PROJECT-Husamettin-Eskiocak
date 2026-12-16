@@ -1,0 +1,137 @@
+SET
+Pager usage is off.
+
+=== Q1 · Exposure and uncertainty by ward ===
+          ward           | residents | end_lden_pct | end_lnight_pct | end_unknown_max_pct | who_lnight_interval_pct 
+-------------------------+-----------+--------------+----------------+---------------------+-------------------------
+ Hounslow Heath          |     16080 |         99.1 |           80.3 |                0.00 | 99.3–100.0
+ Hounslow Central        |     10718 |        100.0 |           77.0 |                0.00 | 100.0–100.0
+ Osterley & Spring Grove |     14550 |         91.3 |           76.7 |                0.00 | 97.0–100.0
+ Heston Central          |     14535 |         93.3 |           75.9 |                0.00 | 94.8–100.0
+ Hounslow West           |     16030 |        100.0 |           75.7 |                0.00 | 100.0–100.0
+ Hounslow East           |      8720 |        100.0 |           70.5 |                0.00 | 100.0–100.0
+ Heston East             |     11571 |         83.2 |           65.7 |                0.00 | 89.1–100.0
+ Cranford                |     15349 |         98.7 |           65.1 |                0.00 | 98.5–100.0
+ Brentford East          |      8481 |         86.3 |           61.3 |                0.00 | 87.2–100.0
+ Hounslow South          |     13601 |         94.1 |           60.2 |                0.00 | 99.8–100.0
+ Syon & Brentford Lock   |     11890 |         82.8 |           55.7 |                0.00 | 98.5–100.0
+ Brentford West          |      8687 |         79.3 |           49.4 |                0.00 | 76.2–100.0
+ Isleworth               |     14458 |         82.9 |           46.5 |                0.00 | 97.8–100.0
+ Chiswick Gunnersbury    |     12777 |         61.4 |           41.5 |                0.00 | 60.6–100.0
+ Chiswick Riverside      |      9907 |         63.0 |           37.3 |                0.00 | 72.1–100.0
+ Feltham North           |     13012 |         63.4 |           28.1 |                0.00 | 46.0–100.0
+ Chiswick Homefields     |     13988 |         61.0 |           27.6 |                0.00 | 70.4–100.0
+ Heston West             |     15881 |         61.0 |           23.3 |                0.00 | 65.3–100.0
+ Hanworth Village        |     16401 |         45.1 |           22.0 |                0.14 | 43.7–100.0
+ Hanworth Park           |     10124 |         44.2 |           17.3 |                0.00 | 38.2–100.0
+ Feltham West            |     16219 |         33.9 |           16.0 |                0.00 | 30.3–100.0
+ Bedfont                 |     15188 |         47.7 |           15.7 |                0.00 | 37.0–100.0
+
+
+=== Q2 · Multiple-source exposure, END Lden ===
+          ward           | road | rail | aircraft | any_source | two_or_more_min | two_or_more_max | multi_share_of_exposed_pct 
+-------------------------+------+------+----------+------------+-----------------+-----------------+----------------------------
+ Hounslow Central        | 4410 | 1910 |    10718 |      10718 |            6004 |            6004 |                       56.0
+ Osterley & Spring Grove | 6734 |  968 |    12075 |      13288 |            6182 |            6182 |                       46.5
+ Hounslow East           | 3140 |  755 |     8720 |       8720 |            3771 |            3771 |                       43.2
+ Syon & Brentford Lock   | 5455 |  431 |     8343 |       9844 |            4231 |            4231 |                       43.0
+ Hounslow West           | 6258 |  424 |    16030 |      16030 |            6612 |            6612 |                       41.2
+ Isleworth               | 4918 |  130 |    11724 |      11985 |            4694 |            4694 |                       39.2
+ Hounslow Heath          | 5793 |  316 |    15916 |      15941 |            6078 |            6078 |                       38.1
+ Cranford                | 5790 |  202 |    14719 |      15150 |            5447 |            5447 |                       36.0
+ Heston East             | 5951 |  242 |     6874 |       9630 |            3355 |            3355 |                       34.8
+ Heston Central          | 5239 |  236 |    12642 |      13558 |            4546 |            4546 |                       33.5
+
+
+=== Q3 · Sensitive facilities, highest band within 15 m ===
+ facility_type | rank |              facility              |         ward          | indicator | road_db | rail_db | aircraft_db | loudest_band_from_db | above_end_threshold 
+---------------+------+------------------------------------+-----------------------+-----------+---------+---------+-------------+----------------------+---------------------
+ hospital      |    1 | West Middlesex University Hospital | Syon & Brentford Lock | Lnight    |      35 |         |          45 |                   45 | f
+ nursing_home  |    1 | Ash Grove                          | Hounslow West         | Lnight    |      60 |         |          55 |                   60 | t
+ nursing_home  |    2 | Cloisters Nursing Home             | Hounslow West         | Lnight    |      60 |         |          50 |                   60 | t
+ nursing_home  |    3 | Atfield House Nursing Home         | Isleworth             | Lnight    |      55 |         |          45 |                   55 | t
+ nursing_home  |    4 | Bridgewater House                  | Isleworth             | Lnight    |      55 |         |          50 |                   55 | t
+ nursing_home  |    5 | St Mary's Convent and Nursing Home | Chiswick Homefields   | Lnight    |      55 |      35 |             |                   55 | t
+ nursing_home  |    6 | Vicarage Farm Nursing Home         | Heston Central        | Lnight    |      40 |         |          55 |                   55 | t
+ nursing_home  |    7 | 12 & 14/Maryville Care Home        | Syon & Brentford Lock | Lnight    |      40 |         |          45 |                   45 | f
+ nursing_home  |    8 | Charlotte House                    | Isleworth             | Lnight    |      40 |         |          45 |                   45 | f
+ nursing_home  |    9 | Bristol Court                      | Feltham North         | Lnight    |      40 |         |             |                   40 | f
+ nursing_home  |   10 | Coniston Lodge                     | Feltham North         | Lnight    |      40 |      35 |             |                   40 | f
+ school        |    1 | International School of London     | Chiswick Gunnersbury  | Lden      |      70 |      50 |             |                   70 | t
+ school        |    2 | Kew House School                   | Chiswick Riverside    | Lden      |      70 |      55 |             |                   70 | t
+ school        |    3 | St. Mary's Catholic Primary School | Chiswick Gunnersbury  | Lden      |      70 |      45 |          49 |                   70 | t
+ school        |    4 | Strand-on-the-Green Junior School  | Chiswick Riverside    | Lden      |      50 |      70 |          50 |                   70 | t
+ school        |    5 | Unique Academy                     | Cranford              | Lden      |      70 |         |          60 |                   70 | t
+
+
+--- Q3b · Share of schools above 55 dB Lden within 15 m ---
+ schools | above_55_db | pct  
+---------+-------------+------
+      99 |          80 | 80.8
+
+
+=== Q4 · Official END ranking and sensitivity rankings ===
+          ward           | official_score | official_rank |  review_class  | equal_weights_rank | entropy_rank | largest_rank_shift | lower_confidence 
+-------------------------+----------------+---------------+----------------+--------------------+--------------+--------------------+------------------
+ Hounslow West           |           89.9 |             1 | First review   |                  1 |            1 |                  0 | f
+ Heston Central          |           74.3 |             2 | First review   |                  2 |            3 |                  1 | f
+ Isleworth               |           69.4 |             3 | First review   |                  4 |            2 |                  1 | f
+ Hounslow Heath          |           68.7 |             4 | First review   |                  3 |            7 |                  3 | f
+ Cranford                |           67.0 |             5 | First review   |                  5 |            8 |                  3 | f
+ Hounslow Central        |           61.8 |             6 | Second review  |                  6 |            5 |                  1 | f
+ Osterley & Spring Grove |           61.8 |             7 | Second review  |                  7 |            6 |                  1 | f
+ Hounslow East           |           54.4 |             8 | Second review  |                  8 |            9 |                  1 | f
+ Heston East             |           53.9 |             9 | Second review  |                  9 |           11 |                  2 | f
+ Hounslow South          |           51.5 |            10 | Second review  |                 11 |           12 |                  2 | f
+ Chiswick Homefields     |           50.4 |            11 | Second review  |                 13 |            4 |                  7 | f
+ Syon & Brentford Lock   |           50.3 |            12 | Routine review |                 10 |           10 |                  2 | f
+ Brentford East          |           48.9 |            13 | Routine review |                 12 |           13 |                  1 | f
+ Brentford West          |           46.1 |            14 | Routine review |                 14 |           15 |                  1 | f
+ Chiswick Gunnersbury    |           45.9 |            15 | Routine review |                 15 |           16 |                  1 | f
+ Chiswick Riverside      |           40.7 |            16 | Routine review |                 16 |           17 |                  1 | f
+ Feltham North           |           39.4 |            17 | Routine review |                 17 |           14 |                  3 | f
+ Heston West             |           37.5 |            18 | Routine review |                 18 |           19 |                  1 | f
+ Hanworth Village        |           35.7 |            19 | Routine review |                 19 |           20 |                  1 | f
+ Bedfont                 |           33.3 |            20 | Routine review |                 20 |           18 |                  2 | f
+ Feltham West            |           29.6 |            21 | Routine review |                 22 |           21 |                  1 | f
+ Hanworth Park           |           29.1 |            22 | Routine review |                 21 |           22 |                  1 | f
+
+
+--- Q4b · Governance check: official scores whose configuration lacks an independent approval (expected: none) ---
+ official_rows_without_approval 
+--------------------------------
+                              0
+
+
+=== Q5 · Shared investigations (synthetic complaints) ===
+ lead_id |       ward       | evidence_ref |               shared_findings                | complaints_in_group | distinct_tracking_codes | closed | diverging_status | mapped_aircraft_lden_from_db 
+---------+------------------+--------------+----------------------------------------------+---------------------+-------------------------+--------+------------------+------------------------------
+       1 | Bedfont          | FIELD-001    | Aircraft events above 70 dB LAmax on arrival |                  15 |                      15 |     13 |                2 |                             
+      16 | Hounslow Central | FIELD-002    | (in progress)                                |                  15 |                      15 |      0 |                1 |                           55
+      96 | Isleworth        | FIELD-008    | (in progress)                                |                  15 |                      15 |      0 |                2 |                           55
+      45 | Feltham North    | FIELD-004    | (in progress)                                |                  14 |                      14 |      0 |                3 |                           65
+      31 | Cranford         | FIELD-003    | Aircraft events above 70 dB LAmax on arrival |                  14 |                      14 |     12 |                2 |                           65
+      59 | Heston Central   | FIELD-005    | Aircraft events above 70 dB LAmax on arrival |                  13 |                      13 |     10 |                3 |                           55
+      72 | Hounslow Heath   | FIELD-006    | (in progress)                                |                  12 |                      12 |      0 |                1 |                           60
+      84 | Hounslow West    | FIELD-007    | Aircraft events above 70 dB LAmax on arrival |                  12 |                      12 |     10 |                2 |                           60
+
+
+--- Q5b · Complaints never change the official score (expected: identical scores before and after) ---
+       ward       | complaints | official_score 
+------------------+------------+----------------
+ Hounslow Central |         20 |           61.8
+ Feltham North    |         20 |           39.4
+ Isleworth        |         20 |           69.4
+ Hounslow Heath   |         19 |           68.7
+ Heston Central   |         17 |           74.3
+
+
+=== Q6 · Intervention alternatives and revision trace, Hounslow West ===
+ project_ref |               history                | intervention_type  | reduction_db | cost_gbp | definite_benefit_pop | possible_benefit_pop | cost_per_definite_beneficiary | remaining_exposed |                          review_trail                           
+-------------+--------------------------------------+--------------------+--------------+----------+----------------------+----------------------+-------------------------------+-------------------+-----------------------------------------------------------------
+ PRJ-0001    | v1 Revision Requested → v2 Approved  | speed_restriction  |          2.1 | 105,000  |                  506 |                  117 | 208                           | 7455–7455         | request_revision by dm_03 on 30 Aug; approve by dm_01 on 04 Oct
+ PRJ-0009    | v1 Revision Requested → v2 Approved  | traffic_management |          1.1 | 263,000  |                 1229 |                  144 | 214                           | 2540–2640         | request_revision by dm_01 on 15 Jun; approve by dm_04 on 20 Jul
+ PRJ-0033    | v1 Revision Requested → v2 Rejected  | speed_restriction  |          2.9 | 860,000  |                 2118 |                   44 | 406                           | 7007–7036         | request_revision by dm_01 on 22 Sep; reject by dm_03 on 27 Oct
+ PRJ-0025    | v1 Revision Requested → v2 Rejected  | low_noise_surface  |          6.8 | 603,000  |                 1476 |                  145 | 409                           | 6843–7052         | request_revision by dm_01 on 22 Sep; reject by dm_01 on 27 Oct
+ PRJ-0017    | v1 Revision Requested → v2 Submitted | speed_restriction  |          1.4 | 855,000  |                 1621 |                  572 | 527                           | 512–608           | request_revision by dm_04 on 01 Mar
+
