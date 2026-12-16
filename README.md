@@ -1,69 +1,73 @@
 # GIS-Based Urban Transportation Noise Exposure Assessment and Mitigation Prioritization System
 
-**Hacettepe University · GMT 352 Geographical Information Systems · Week 1 proposal**
+**Hüsamettin Eskiocak** · Hacettepe University · Department of Geomatics Engineering  
+**GMT 352 · Geographical Information Systems** · Final project  
+**Pilot area** · London Borough of Hounslow, England · **Tools** · QGIS and PostgreSQL/PostGIS
 
-## Problem and scope
+> This page is a short summary. The complete Weeks 1–2 specification, with all requirements, business rules, diagrams, methods and sources, is in [`docs/GMT352_Weeks_1_and_2.md`](docs/GMT352_Weeks_1_and_2.md).
 
-**Where should a city investigate noise reduction first when several transport sources affect the same neighbourhood?**
+## The question
 
-A busy road may expose thousands of residents to moderate noise. A smaller community under a flight path may experience much higher levels at night. Ranking neighbourhoods by the loudest location alone overlooks how many people live there. Ranking them by population alone can overlook severe exposure in smaller communities.
+**Which wards should a municipality investigate first for transport noise, and how many residents would still be exposed after an intervention?**
 
-Municipal planners will use QGIS and PostGIS to compare outdoor noise around homes and estimate how many residents each source affects. The [European Environment Agency](https://www.eea.europa.eu/en/analysis/publications/environmental-noise-in-europe-2025) estimates that road traffic exposes 92 million people in Europe to levels above 55 dB Lden. The corresponding estimates are 18 million for rail and 2.6 million for aircraft. These groups can overlap.
+A busy road may expose thousands of people to moderate noise, while a small community under a flight path faces much higher levels at night. A road barrier can cut traffic noise while aircraft still pass overhead. The system combines road, rail and aircraft noise maps with a population grid so that planners can see both the improvement and the exposure that remains.
 
-The pilot will focus on **Hounslow, London**, where the M4 motorway and Heathrow flight paths affect residential areas. [Hounslow’s 2024 study, Figure 1.8](https://www.hounslow.gov.uk/downloads/file/13759/hounslow-characterisation-and-growth-study-2024-#page=8) illustrates this overlap. Other cities can use the same approach with local noise maps, population data and applicable rules.
+Transport noise is a problem shared by cities everywhere. The European Environment Agency estimates that more than one in five Europeans live above the END reporting thresholds, and ranks transport noise among the top three environmental health risks in Europe. Hounslow is a demanding test case because road, rail and Heathrow aircraft noise overlap.
 
-## Sustainable Development Goals
+## Link to the Sustainable Development Goals
 
-The primary goal is [SDG 11, Sustainable Cities and Communities](https://sdgs.un.org/goals/goal11). Target 11.6 calls for reducing the environmental impact of cities per person. [SDG 3, Good Health and Well-Being](https://sdgs.un.org/goals/goal3) also motivates a separate analysis of night-time exposure because [environmental noise can disturb sleep](https://www.who.int/europe/health-topics/noise/protecting-people-from-harmful-exposure-to-environmental-noise).
+- **SDG 11** (Sustainable Cities and Communities), target 11.6, and **SDG 3** (Good Health and Well-Being) for night-time exposure.
+- Local indicator: the **share of ward residents exposed to at least one transport source**, reported as a range with its uncertainty. It complements Eurostat's self-reported noise indicator `sdg_11_20` with modelled, ward-level evidence.
 
-The project will track the **percentage of residents living in areas where at least one transport source reaches or exceeds its recommended noise level**. For each period, divide the estimated population in the union of flagged areas by the population assessed. Report residents with incomplete coverage separately.
+## How the system works
 
-This local measure complements [Eurostat’s noise indicator, sdg_11_20](https://ec.europa.eu/eurostat/databrowser/product/page/sdg_11_20), which records what households report about noise from neighbours or the street. The maps cannot establish how residents feel. The UN indicators for target 11.6 cover waste management and particulate air pollution, so we will report noise separately.
+| Step | What happens |
+|---|---|
+| 1. Data | Defra Round 4 noise maps (road, rail, Heathrow; 2021, 10 m grid), WorldPop 2021 population, ONS December 2022 wards (22 in Hounslow), OpenStreetMap sensitive sites and buildings. |
+| 2. Classification | Every location is **E** (exposed), **B** (below threshold) or **U** (unknown) for each source and indicator (Lden, Lnight). Undocumented zero cells in the road and rail maps receive an estimated level from their surroundings. |
+| 3. Two scenarios | **WHO** reference values for health reporting and **END** reporting thresholds (55 dB Lden / 50 dB Lnight) for the official ranking. |
+| 4. Population | Residents are allocated from the population grid to each ward. Exposure is reported as a range: at least E, at most E + U. |
+| 5. Priority score | Six criteria (severity, exposed people, exposed share, night exposure, hospitals and care homes, multiple sources) are combined with fixed, approved weights into a 0–100 score. Unknown shares are shown beside every score. |
+| 6. Interventions | Planners test a hypothetical reduction and see four benefit measures, including residents who move below every threshold and those still exposed to another source. |
+| 7. Decisions | An independent decision-maker approves or rejects proposals and weight changes, and the reasons are recorded and published. |
 
-## Exposure assessment
+Citizen complaints are handled in a separate, privacy-protecting workflow and never change the official score.
 
-The [WHO environmental noise recommendations](https://cdn.who.int/media/docs/default-source/who-compendium-on-health-and-environment/who_compendium_noise_01042022.pdf) provide screening values for each source. Lden is the annual day–evening–night level with extra weight for evening and night noise. Lnight is the annual average over night-time hours.
+## Design artefacts
 
-| Source | Recommended Lden | Recommended Lnight |
-| --- | ---: | ---: |
-| Road traffic | Below 53 dB | Below 45 dB |
-| Railway traffic | Below 54 dB | Below 44 dB |
-| Aircraft | Below 45 dB | Below 40 dB |
+| Artefact | Where |
+|---|---|
+| Problem, SDGs, legal and ethical aspects, research, initial requirements (Week 1) | [Specification, Week 1](docs/GMT352_Weeks_1_and_2.md#week-1--problem-and-initial-requirements) |
+| Mini-world, actors, functional and non-functional requirements, business rules (Week 2) | [Specification, Sections 1–5](docs/GMT352_Weeks_1_and_2.md#1-mini-world-definition) |
+| Entity–relationship diagram (12 entities) | [Section 6](docs/GMT352_Weeks_1_and_2.md#6-entityrelationship-diagram) |
+| Use case diagrams (UML, draw.io) | [Section 7](docs/GMT352_Weeks_1_and_2.md#7-use-case-diagram) · [`docs/diagrams`](docs/diagrams/) |
+| Sequence and state machine diagrams | [Section 8](docs/GMT352_Weeks_1_and_2.md#8-sequence-diagram) · [Section 9](docs/GMT352_Weeks_1_and_2.md#9-state-machine-diagram) |
+| Priority method and sensitivity tests | [Section 10](docs/GMT352_Weeks_1_and_2.md#10-priority-assessment-method) |
 
-For example, suppose 600 residents live in areas flagged for road noise and 400 in areas flagged for aircraft noise during the same period. If 150 residents fall into both groups, the total is **850 residents**. This illustrative calculation counts each resident once and keeps both sources visible.
+![Key use cases](docs/diagrams/UC_Overview_for_report.png)
 
-## Initial system requirements
+## Status
 
-| ID | User | What the system must do |
-| --- | --- | --- |
-| R1 | GIS analyst | Record the source, reference year, licence, spatial resolution and coverage of each layer. Flag missing data and separate modelled values from synthetic test records. |
-| R2 | GIS analyst | Map road, rail and aircraft noise for Lden and Lnight separately. Intersect each exposure zone with the population grid and count overlapping residents once. |
-| R3 | Environmental health officer | Rank schools by daytime noise (Lday) and hospitals by night-time noise (Lnight) for each source. Show the outdoor level at each site. |
-| R4 | Municipal planner | Rank areas by the number of residents at or above a night-time screening value. Show how the order changes when ranked by exposed share, and flag areas affected by several sources. |
-| R5 | Municipal planner | Select a source and a hypothetical reduction in decibels. Recalculate how many residents would fall below all relevant screening values and show which other sources still affect the area. |
-| R6 | Decision-maker | Review each recommendation, inspect the underlying data and record a reason for accepting or changing the priority. |
-| R7 | Resident | View neighbourhood summaries with data dates, coverage gaps and an explanation of the noise indicators. |
+| Milestone | Status |
+|---|---|
+| Week 1 · Problem, SDGs, legal and ethical aspects, initial requirements | Done. The original proposal is kept in the first commit. |
+| Week 2 · Detailed requirements and design diagrams | Done (Revision 1, 16 December 2026). |
+| Week 3 · Database with at least 200 rows per table, real data and queries (22 December) | In progress |
+| Final report, maximum ten pages (27 December) | Planned |
 
-## Expected outputs
+## Main limitations
 
-A planner will be able to select a neighbourhood on the map, compare the source-specific exposure counts and inspect a ranked list of proposed interventions. For example, a hypothetical 5 dB reduction in road noise may leave some residents above the aircraft noise guideline. The system will show both the change and the remaining exposure.
+- The noise maps describe 2021, a pandemic year. Road traffic was close to normal, but Heathrow's noise contours were much smaller than in 2019, so aircraft exposure is likely underestimated.
+- Levels are modelled outdoors at 4 m, not measured, and say nothing about indoor exposure.
+- The Heathrow extract does not report levels below about 49 dB Lden and 44 dB Lnight, so WHO aircraft results remain ranges.
+- Criterion weights are project judgements without a local expert survey. Sensitivity tests show how much the ranking depends on them.
 
-## Data for the pilot
+## Repository structure
 
-| Input | Intended use |
-| --- | --- |
-| Defra Round 4 [road](https://environment.data.gov.uk/dataset/562c9d56-7c2d-4d42-83bb-578d6e97a517), [rail](https://environment.data.gov.uk/dataset/3fb3c2d7-292c-4e0a-bd5b-d8e4e1fe2947) and [airport](https://environment.data.gov.uk/dataset/dac9cba4-abe7-43bd-b8e9-8a83da52edd8) maps | Check coverage and reporting limits for each 10 m grid. Treat unknown levels as missing. |
-| [WorldPop UK, 2021](https://hub.worldpop.org/geodata/summary?id=75899) | Estimate resident counts using the population grid. Weight counts by the area of overlap, assuming an even distribution within each cell. |
-| [OpenStreetMap via Geofabrik, Greater London](https://download.geofabrik.de/europe/united-kingdom/england/greater-london/index.html) | Locate schools, hospitals and transport corridors in the January 2022 archive. |
+```
+README.md                          this summary
+docs/GMT352_Weeks_1_and_2.md       full Weeks 1–2 specification
+docs/diagrams/                     UML use case diagrams (draw.io file and PNG exports)
+```
 
-## Legal and ethical considerations
-
-- **Privacy.** Use aggregated population estimates. Do not collect names, personal movement histories or health records. Combine small areas before publication if a household could be identified. Follow [ICO guidance on anonymisation](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-sharing/anonymisation/how-do-we-ensure-anonymisation-is-effective/).
-- **Licensing.** Credit Defra under the Open Government Licence, retain the licence and attribution for the selected WorldPop release, and credit [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright). Apply ODbL sharing terms when distributing a derived OSM database.
-- **Interpretation.** The [Environmental Noise (England) Regulations 2006, as amended](https://www.gov.uk/government/publications/strategic-noise-mapping-2022/explaining-the-2022-noise-maps), provide the mapping and action planning framework for the pilot. Keep WHO guidance separate from local legal limits. A flagged area warrants investigation. It does not establish a violation or an individual health condition.
-- **Building insulation.** The main analysis covers outdoor noise around homes. A separate sensitivity analysis may explore how [insulation and window position](https://pubmed.ncbi.nlm.nih.gov/29346318/) affect indoor sound. Actual indoor levels remain unknown.
-- **Fairness.** Planners will review both population counts and percentages alongside schools, hospitals and data gaps. Document why a smaller community with severe exposure was selected or passed over.
-
-## Research informing the design
-
-[Ko, Chang and Lee (2011), *Applied Acoustics*, 72(8), 544–550](https://doi.org/10.1016/j.apacoust.2010.09.002) used GIS to map areas above noise standards and estimate population exposure using building façades. Their approach informs our separate maps of threshold exceedance and resident counts. Our population grid supports neighbourhood estimates and cannot resolve differences between individual façades. [Scopus record](https://www.scopus.com/pages/publications/79954629043).
+Data credits: Defra (Open Government Licence), ONS, WorldPop and © OpenStreetMap contributors. Complaint, proposal and decision records used for testing are synthetic.
