@@ -7,14 +7,15 @@ Implements Section 1.2, 1.3 and 6.4 of docs/GMT352_Weeks_1_and_2.md:
    inside a building -> highest valid level within 20 m of the footprint,
    elsewhere        -> level of the nearest valid cell.
 3. Classify every 10 m cell as E, B or U for each source, indicator and scenario.
-4. Allocate Census 2021 output-area residents uniformly to the 10 m cells of each output area.
+4. Allocate Census 2021 output-area residents uniformly to the residential building cells of each
+   output area (cell centre inside an OS building footprint, non-residential Important Buildings excluded).
 5. Aggregate E, B and U residents, multiple-source bounds and C1 severity by ward.
 
 Usage:
     python exposure_pipeline.py DATA_DIR OUT_DIR
 DATA_DIR must contain raw/*.tif, ons/hounslow_wards_2022_bfc.geojson,
 ons/hounslow_oa21.geojson, ons/census2021_ts001_hounslow_oa.csv and
-osm/hounslow_buildings.gpkg.
+osm/hounslow_buildings.gpkg and osm/hounslow_important_buildings.gpkg.
 """
 import json
 import sys
@@ -185,7 +186,7 @@ def state(src, ind, scen):
 
 
 # ---------------------------------------------------------------------------
-# Population: Census 2021 output areas -> 10 m cells (uniform within each output area)
+# Population: Census 2021 output areas -> residential building cells (uniform within each output area)
 # ---------------------------------------------------------------------------
 oa = gpd.read_file(DATA / "ons/hounslow_oa21.geojson").to_crs(27700)
 pop = pd.read_csv(DATA / "ons/census2021_ts001_hounslow_oa.csv")
@@ -204,13 +205,30 @@ for _, row in missing.iterrows():  # tiny output areas without a cell centre: us
     p = row.geometry.representative_point()
     c, r_ = int((p.x - x0) // CELL), int((y1 - p.y) // CELL)
     oa_id[r_, c] = row.oid
-ncells = np.bincount(oa_id.ravel(), minlength=len(oa) + 1)
+
+# Residents live in buildings, not on roads or in parks: allocate each output area's residents
+# uniformly to its residential building cells (cell centre inside a building footprint).
+# Non-residential Important Buildings (schools, places of worship, stations, airport buildings, ...)
+# are excluded; care homes and hospices stay residential because Census usual residents include them.
+# Fallbacks per output area: any building cell, then every cell of the output area.
+ib = gpd.read_file(DATA / "osm/hounslow_important_buildings.gpkg").to_crs(27700)
+non_res = ib[~ib["CLASSIFICA"].isin(["Medical Care Accommodation", "Hospice"])]
+bmask = rasterize(((g, 1) for g in buildings.geometry), out_shape=SHAPE, transform=GRID, fill=0, dtype="uint8").astype(bool)
+nrmask = rasterize(((g, 1) for g in non_res.geometry), out_shape=SHAPE, transform=GRID, fill=0, dtype="uint8").astype(bool)
+res_cells = bmask & ~nrmask
+n_res = np.bincount(oa_id.ravel(), weights=res_cells.ravel(), minlength=len(oa) + 1)
+n_bld = np.bincount(oa_id.ravel(), weights=bmask.ravel(), minlength=len(oa) + 1)
+n_all = np.bincount(oa_id.ravel(), minlength=len(oa) + 1)
+level_used = np.where(n_res > 0, 2, np.where(n_bld > 0, 1, 0))      # 2 residential, 1 any building, 0 all cells
+weight = np.where(level_used[oa_id] == 2, res_cells, np.where(level_used[oa_id] == 1, bmask, True)).astype(float)
+denom = np.where(level_used == 2, n_res, np.where(level_used == 1, n_bld, n_all))
 per_cell = np.zeros(len(oa) + 1)
-per_cell[oa.oid] = oa.POP2021.values / ncells[oa.oid]
-cell_pop = per_cell[oa_id]
+per_cell[oa.oid] = oa.POP2021.values / denom[oa.oid]
+cell_pop = per_cell[oa_id] * weight
 cell_pop[oa_id == 0] = 0.0
-log(f"population allocated: {cell_pop.sum():,.0f} of {oa.POP2021.sum():,} residents "
-    f"({len(missing)} small output areas placed by representative point)")
+log(f"population allocated: {cell_pop.sum():,.0f} of {oa.POP2021.sum():,} residents to "
+    f"{int((cell_pop > 0).sum()):,} residential building cells; output areas without residential "
+    f"building cells: {int((level_used[oa.oid] < 2).sum())} ({len(missing)} small output areas placed by representative point)")
 outside = cell_pop[~in_borough].sum()
 if outside > 0.5:
     log(f"note: {outside:,.0f} residents fall on cells outside the ward layer")

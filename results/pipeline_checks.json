@@ -1,6 +1,6 @@
 {
   "grid_cells": 559681,
   "residents_allocated": 288170.0,
-  "residents_in_wards": 288154.20497765904,
-  "max_balance_error": 9.949872037395835e-09
+  "residents_in_wards": 288169.99999999773,
+  "max_balance_error": 9.677023626863956e-10
 }

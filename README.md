@@ -26,7 +26,7 @@ Transport noise is a problem shared by cities everywhere. The European Environme
 | 1. Data | Defra Round 4 noise maps (road, rail, Heathrow; 2021, 10 m grid), Census 2021 residents by output area, ONS December 2022 wards (22 in Hounslow), Ordnance Survey buildings, hospitals and care sites, OpenStreetMap schools. |
 | 2. Classification | Every location is **E** (exposed), **B** (below threshold) or **U** (unknown) for each source and indicator (Lden, Lnight). Undocumented zero cells in the road and rail maps receive an estimated level from their surroundings. |
 | 3. Two scenarios | **WHO** reference values for health reporting and **END** reporting thresholds (55 dB Lden / 50 dB Lnight) for the official ranking. |
-| 4. Population | Residents are allocated from the population grid to each ward. Exposure is reported as a range: at least E, at most E + U. |
+| 4. Population | Census residents are placed in the residential buildings of each output area and summed by ward. Exposure is reported as a range: at least E, at most E + U. |
 | 5. Priority score | Six criteria (severity, exposed people, exposed share, night exposure, hospitals and care homes, multiple sources) are combined with fixed, approved weights into a 0–100 score. Unknown shares are shown beside every score. |
 | 6. Interventions | Planners test a hypothetical reduction and see four benefit measures, including residents who move below every threshold and those still exposed to another source. |
 | 7. Decisions | An independent decision-maker approves or rejects proposals and weight changes, and the reasons are recorded and published. |
@@ -57,14 +57,15 @@ Citizen complaints are handled in a separate, privacy-protecting workflow and ne
 
 ## First results (Week 3)
 
-Under the END thresholds, 77% of Hounslow's 288,154 residents live above 55 dB Lden and 50% above 50 dB Lnight (2021). Aircraft exposes more residents than road traffic. The first-review wards are **Hounslow West, Heston Central, Isleworth, Hounslow Heath and Cranford**. Details and all six queries are in the [Week 3 report](docs/GMT352_Week_3.md).
+Under the END thresholds, 75% of Hounslow's 288,170 residents live above 55 dB Lden and 49% above 50 dB Lnight (2021). Aircraft exposes more residents than road traffic, and at least one in five residents is exposed to two or more sources. The first-review wards are **Hounslow West, Heston Central, Isleworth, Hounslow Heath and Cranford**. Details, all six queries and a review of the method are in the [Week 3 report](docs/GMT352_Week_3.md).
 
 ## Main limitations
 
 - The noise maps describe 2021, a pandemic year. Road traffic was close to normal, but Heathrow's noise contours were much smaller than in 2019, so aircraft exposure is likely underestimated.
 - Levels are modelled outdoors at 4 m, not measured, and say nothing about indoor exposure.
 - The Heathrow extract does not report levels below about 49 dB Lden and 44 dB Lnight, so WHO aircraft results remain ranges.
-- Criterion weights are project judgements without a local expert survey. Sensitivity tests show how much the ranking depends on them.
+- Criterion weights are project judgements without a local expert survey. Sensitivity tests show how much the ranking depends on them; the hospitals and care homes criterion is the most influential.
+- Only residents at home are counted; people at work, school or outdoors during the day are not.
 
 ## Repository structure
 
