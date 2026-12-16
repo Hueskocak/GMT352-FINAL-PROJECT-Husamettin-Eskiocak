@@ -23,7 +23,7 @@ Transport noise is a problem shared by cities everywhere. The European Environme
 
 | Step | What happens |
 |---|---|
-| 1. Data | Defra Round 4 noise maps (road, rail, Heathrow; 2021, 10 m grid), WorldPop 2021 population, ONS December 2022 wards (22 in Hounslow), OpenStreetMap sensitive sites and buildings. |
+| 1. Data | Defra Round 4 noise maps (road, rail, Heathrow; 2021, 10 m grid), Census 2021 residents by output area, ONS December 2022 wards (22 in Hounslow), Ordnance Survey buildings, hospitals and care sites, OpenStreetMap schools. |
 | 2. Classification | Every location is **E** (exposed), **B** (below threshold) or **U** (unknown) for each source and indicator (Lden, Lnight). Undocumented zero cells in the road and rail maps receive an estimated level from their surroundings. |
 | 3. Two scenarios | **WHO** reference values for health reporting and **END** reporting thresholds (55 dB Lden / 50 dB Lnight) for the official ranking. |
 | 4. Population | Residents are allocated from the population grid to each ward. Exposure is reported as a range: at least E, at most E + U. |
@@ -52,8 +52,12 @@ Citizen complaints are handled in a separate, privacy-protecting workflow and ne
 |---|---|
 | Week 1 · Problem, SDGs, legal and ethical aspects, initial requirements | Done. The original proposal is kept in the first commit. |
 | Week 2 · Detailed requirements and design diagrams | Done (Revision 1, 16 December 2026). |
-| Week 3 · Database with at least 200 rows per table, real data and queries (22 December) | In progress |
+| Week 3 · Database with at least 200 rows per table, real data and queries (22 December) | Done. See the [Week 3 report](docs/GMT352_Week_3.md). |
 | Final report, maximum ten pages (27 December) | Planned |
+
+## First results (Week 3)
+
+Under the END thresholds, 77% of Hounslow's 288,154 residents live above 55 dB Lden and 50% above 50 dB Lnight (2021). Aircraft exposes more residents than road traffic. The first-review wards are **Hounslow West, Heston Central, Isleworth, Hounslow Heath and Cranford**. Details and all six queries are in the [Week 3 report](docs/GMT352_Week_3.md).
 
 ## Main limitations
 
@@ -67,7 +71,12 @@ Citizen complaints are handled in a separate, privacy-protecting workflow and ne
 ```
 README.md                          this summary
 docs/GMT352_Weeks_1_and_2.md       full Weeks 1–2 specification
+docs/GMT352_Week_3.md              Week 3 report: database, real data, queries and first insights
 docs/diagrams/                     UML use case diagrams (draw.io file and PNG exports)
+sql/                               schema, constraint tests and the six queries
+scripts/                           exposure pipeline, scoring, data loading and synthetic records
+results/                           ward results, scores, query and test outputs
+database/gmt352_noise.dump         complete PostgreSQL/PostGIS database (pg_restore)
 ```
 
-Data credits: Defra (Open Government Licence), ONS, WorldPop and © OpenStreetMap contributors. Complaint, proposal and decision records used for testing are synthetic.
+Data credits: Defra, ONS and Ordnance Survey (Open Government Licence; contains OS data © Crown copyright and database right 2026) and © OpenStreetMap contributors (ODbL). Complaint, proposal and decision records used for testing are synthetic.

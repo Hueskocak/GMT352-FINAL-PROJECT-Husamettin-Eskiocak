@@ -1,0 +1,111 @@
+facility_name,facility_type,dataset_key,provider,licence,wid,WD22CD,WD22NM,operating_period,ROAD_Lden_state,ROAD_Lden_max15m,RAIL_Lden_state,RAIL_Lden_max15m,AIRCRAFT_Lden_state,AIRCRAFT_Lden_max15m,ALL_Lden_state,ROAD_Lnight_state,ROAD_Lnight_max15m,RAIL_Lnight_state,RAIL_Lnight_max15m,AIRCRAFT_Lnight_state,AIRCRAFT_Lnight_max15m,ALL_Lnight_state
+Lampton Academy,school,osm-overpass-2026-12-16,OpenStreetMap contributors,ODbL,13,E05013618,Heston East,day,B,47.01,B,44.42,E,63.15,E,B,39.17,B,38.46,E,55.35,E
+Lift Kingsley,school,osm-overpass-2026-12-16,OpenStreetMap contributors,ODbL,15,E05013620,Hounslow Central,day,B,54.71,B,44.94,E,56.92,E,B,44.94,B,38.89,B,48.75,B
+Grove Road Primary School,school,osm-overpass-2026-12-16,OpenStreetMap contributors,ODbL,17,E05013622,Hounslow Heath,day,B,46.45,B,40.28,E,63.63,E,B,37.84,B,36.54,E,55.93,E
+New Oaks Primary,school,osm-overpass-2026-12-16,OpenStreetMap contributors,ODbL,18,E05013623,Hounslow South,day,E,56.07,B,53.96,E,58.37,E,B,43.46,B,45.63,E,50.54,E
+Hounslow Town Primary School,school,osm-overpass-2026-12-16,OpenStreetMap contributors,ODbL,16,E05013621,Hounslow East,day,B,49.87,B,40.93,E,57.8,E,B,38.98,B,35.18,B,49.85,B
+The Orchard Primary School,school,osm-overpass-2026-12-16,OpenStreetMap contributors,ODbL,17,E05013622,Hounslow Heath,day,B,45.08,B,40.86,E,62.54,E,B,37.17,B,37.05,E,54.76,E
+St. Mark's Catholic School,school,osm-overpass-2026-12-16,OpenStreetMap contributors,ODbL,19,E05013624,Hounslow West,day,B,48.74,B,42.39,E,60.57,E,B,40.85,B,36.83,E,52.62,E
+St. Michael and St. Martin Catholic Primary School,school,osm-overpass-2026-12-16,OpenStreetMap contributors,ODbL,19,E05013624,Hounslow West,day,E,58.02,B,41.23,E,61.62,E,B,49.68,B,35.39,E,53.64,E
+,school,osm-overpass-2026-12-16,OpenStreetMap contributors,ODbL,19,E05013624,Hounslow West,day,B,47.95,B,41.23,E,61.96,E,B,40.39,B,35.39,E,53.85,E
+The Heathland School,school,osm-overpass-2026-12-16,OpenStreetMap contributors,ODbL,17,E05013622,Hounslow Heath,day,B,51.5,B,40.05,E,55.79,E,B,43.74,B,35.72,B,45.05,B
+Wellington Primary School - Infants Site,school,osm-overpass-2026-12-16,OpenStreetMap contributors,ODbL,12,E05013617,Heston Central,day,E,62.32,B,49.34,E,60.28,E,E,53.65,B,46.11,E,52.07,E
+Alexandra Primary School,school,osm-overpass-2026-12-16,OpenStreetMap contributors,ODbL,15,E05013620,Hounslow Central,day,B,43.54,B,51.09,E,59.01,E,B,37.78,B,43.58,E,51.04,E
+Beavers Community Primary School,school,osm-overpass-2026-12-16,OpenStreetMap contributors,ODbL,7,E05013612,Cranford,day,B,45.07,B,40.1,E,60.67,E,B,42.82,B,35.61,E,50.67,E
+Heston Community School,school,osm-overpass-2026-12-16,OpenStreetMap contributors,ODbL,13,E05013618,Heston East,day,B,52.3,B,40.19,E,55.1,E,B,44.53,B,35.46,B,45.67,B
+Cranford Community College,school,osm-overpass-2026-12-16,OpenStreetMap contributors,ODbL,7,E05013612,Cranford,day,E,57.58,B,41.53,B,51.26,E,B,49.74,B,35.5,B,,B
+Isleworth Town Primary School,school,osm-overpass-2026-12-16,OpenStreetMap contributors,ODbL,20,E05013625,Isleworth,day,E,55.13,B,42.51,E,57.82,E,B,47.01,B,35.22,B,49.93,B
+St. Mary's Catholic Primary School,school,osm-overpass-2026-12-16,OpenStreetMap contributors,ODbL,20,E05013625,Isleworth,day,E,55.43,B,41.45,E,57.61,E,B,47.26,B,35.55,B,49.79,B
+The Smallberry Green Primary School,school,osm-overpass-2026-12-16,OpenStreetMap contributors,ODbL,22,E05013627,Syon & Brentford Lock,day,B,49.39,B,42.5,E,59.0,E,B,41.41,B,35.0,E,51.2,E
+The Green School for Girls,school,osm-overpass-2026-12-16,OpenStreetMap contributors,ODbL,22,E05013627,Syon & Brentford Lock,day,E,59.06,B,51.69,E,59.15,E,E,50.31,B,43.28,E,51.41,E
+Chiswick School,school,osm-overpass-2026-12-16,OpenStreetMap contributors,ODbL,5,E05013610,Chiswick Homefields,day,E,55.34,B,48.3,B,54.35,E,B,47.45,B,40.5,B,46.43,B
+Isleworth and Syon School,school,osm-overpass-2026-12-16,OpenStreetMap contributors,ODbL,21,E05013626,Osterley & Spring Grove,day,B,51.61,B,41.21,E,59.74,E,B,40.55,B,35.19,E,51.95,E
+The Green School for Boys,school,osm-overpass-2026-12-16,OpenStreetMap contributors,ODbL,22,E05013627,Syon & Brentford Lock,day,E,66.1,B,41.1,E,59.21,E,E,57.45,B,35.6,E,51.47,E
+Marlborough Primary School,school,osm-overpass-2026-12-16,OpenStreetMap contributors,ODbL,22,E05013627,Syon & Brentford Lock,day,B,45.48,B,54.99,E,59.38,E,B,37.24,B,46.46,E,51.63,E
+"Gumley House RC Convent School, FCJ",school,osm-overpass-2026-12-16,OpenStreetMap contributors,ODbL,20,E05013625,Isleworth,day,E,63.46,B,40.5,E,58.11,E,E,55.33,B,35.55,E,50.33,E
+Chatsworth Primary School,school,osm-overpass-2026-12-16,OpenStreetMap contributors,ODbL,18,E05013623,Hounslow South,day,B,47.11,E,57.74,E,62.04,E,B,48.31,B,49.32,E,54.44,E
+Southville Primary School,school,osm-overpass-2026-12-16,OpenStreetMap contributors,ODbL,9,E05013614,Feltham West,day,B,45.02,B,47.22,B,50.15,B,B,39.34,B,39.57,B,,B
+Westbrook Primary School,school,osm-overpass-2026-12-16,OpenStreetMap contributors,ODbL,12,E05013617,Heston Central,day,B,53.44,B,44.19,E,57.03,E,B,43.52,B,36.81,B,48.16,B
+The Rosary Catholic Primary School,school,osm-overpass-2026-12-16,OpenStreetMap contributors,ODbL,13,E05013618,Heston East,day,B,54.79,B,40.3,B,53.02,B,B,46.79,B,35.73,B,,B
+Springwell School,school,osm-overpass-2026-12-16,OpenStreetMap contributors,ODbL,12,E05013617,Heston Central,day,B,50.83,B,40.14,E,60.39,E,B,43.07,B,35.36,E,52.14,E
+Springwell School,school,osm-overpass-2026-12-16,OpenStreetMap contributors,ODbL,12,E05013617,Heston Central,day,B,48.89,B,40.11,E,59.35,E,B,41.18,B,35.36,E,50.93,E
+Spring Grove Primary School,school,osm-overpass-2026-12-16,OpenStreetMap contributors,ODbL,16,E05013621,Hounslow East,day,B,46.59,B,43.13,E,58.12,E,B,36.89,B,35.35,E,50.18,E
+Norwood Green Infant and Nursery School,school,osm-overpass-2026-12-16,OpenStreetMap contributors,ODbL,14,E05013619,Heston West,day,E,60.57,B,45.85,B,49.95,E,E,50.03,B,37.6,B,,E
+Norwood Green Junior School,school,osm-overpass-2026-12-16,OpenStreetMap contributors,ODbL,14,E05013619,Heston West,day,E,58.9,B,45.13,B,49.91,E,E,50.13,B,36.91,B,,E
+The Old Rectory Nursery School,school,osm-overpass-2026-12-16,OpenStreetMap contributors,ODbL,7,E05013612,Cranford,day,E,64.79,B,43.79,B,,E,E,56.66,B,35.44,B,,E
+Berkeley Academy,school,osm-overpass-2026-12-16,OpenStreetMap contributors,ODbL,14,E05013619,Heston West,day,B,53.07,B,40.93,B,53.87,B,B,44.95,B,35.11,B,,B
+The Cedars Primary School,school,osm-overpass-2026-12-16,OpenStreetMap contributors,ODbL,7,E05013612,Cranford,day,E,57.54,B,40.19,B,54.71,E,B,49.33,B,35.5,B,44.49,B
+Sparrow Farm Primary School,school,osm-overpass-2026-12-16,OpenStreetMap contributors,ODbL,8,E05013613,Feltham North,day,B,49.54,B,42.38,B,54.49,B,B,40.25,B,35.34,B,,B
+Tudor Park,school,osm-overpass-2026-12-16,OpenStreetMap contributors,ODbL,10,E05013615,Hanworth Park,day,B,49.01,B,42.36,B,50.06,B,B,40.72,B,35.12,B,,B
+Marjory Kinnon School,school,osm-overpass-2026-12-16,OpenStreetMap contributors,ODbL,1,E05013606,Bedfont,day,B,52.11,B,40.35,E,58.02,E,B,43.26,B,35.12,B,45.31,B
+Bedfont Primary School,school,osm-overpass-2026-12-16,OpenStreetMap contributors,ODbL,1,E05013606,Bedfont,day,B,50.52,B,40.35,E,57.61,E,B,41.85,B,35.12,B,44.81,B
+Oriel Academy West London,school,osm-overpass-2026-12-16,OpenStreetMap contributors,ODbL,11,E05013616,Hanworth Village,day,B,51.47,B,40.89,B,49.61,B,B,43.02,B,35.09,B,,B
+Lindon Bennett School,school,osm-overpass-2026-12-16,OpenStreetMap contributors,ODbL,11,E05013616,Hanworth Village,day,E,57.99,B,42.77,B,,E,B,46.53,B,35.29,B,,B
+Rivers Academy West London,school,osm-overpass-2026-12-16,OpenStreetMap contributors,ODbL,8,E05013613,Feltham North,day,B,42.75,B,43.29,B,52.36,B,B,40.56,B,35.66,B,,B
+Fairholme Primary School,school,osm-overpass-2026-12-16,OpenStreetMap contributors,ODbL,1,E05013606,Bedfont,day,B,45.74,B,45.2,B,,B,B,37.62,B,37.47,B,,B
+St Richard's Church of England Primary School,school,osm-overpass-2026-12-16,OpenStreetMap contributors,ODbL,11,E05013616,Hanworth Village,day,B,46.54,B,42.57,B,,B,B,38.07,B,35.99,B,,B
+The Blue School CofE Primary,school,osm-overpass-2026-12-16,OpenStreetMap contributors,ODbL,20,E05013625,Isleworth,day,B,45.86,B,40.83,E,57.59,E,B,37.54,B,36.18,B,49.78,B
+Worple Primary School,school,osm-overpass-2026-12-16,OpenStreetMap contributors,ODbL,20,E05013625,Isleworth,day,B,43.44,B,42.8,E,59.55,E,B,39.7,B,35.24,E,51.92,E
+Crane Park Primary School,school,osm-overpass-2026-12-16,OpenStreetMap contributors,ODbL,11,E05013616,Hanworth Village,day,B,49.55,B,43.18,B,51.52,B,B,41.55,B,35.47,B,,B
+Ivybridge Primary School,school,osm-overpass-2026-12-16,OpenStreetMap contributors,ODbL,20,E05013625,Isleworth,day,B,52.11,B,46.81,B,51.61,B,B,44.01,B,39.02,B,,B
+Cardinal Road Nursery and Infant School,school,osm-overpass-2026-12-16,OpenStreetMap contributors,ODbL,10,E05013615,Hanworth Park,day,E,57.53,B,53.52,B,50.35,E,B,45.3,B,45.23,B,,B
+Victoria Junior School,school,osm-overpass-2026-12-16,OpenStreetMap contributors,ODbL,10,E05013615,Hanworth Park,day,B,49.91,B,40.31,B,49.85,B,B,39.83,B,35.07,B,,B
+Feltham Hill Infant and Nursery School,school,osm-overpass-2026-12-16,OpenStreetMap contributors,ODbL,9,E05013614,Feltham West,day,E,60.1,B,44.73,B,,E,B,46.7,B,37.13,B,,B
+Edward Pauling Primary School,school,osm-overpass-2026-12-16,OpenStreetMap contributors,ODbL,9,E05013614,Feltham West,day,B,47.3,B,51.98,B,,B,B,37.35,B,43.9,B,,B
+Green Dragon Primary School,school,osm-overpass-2026-12-16,OpenStreetMap contributors,ODbL,2,E05013607,Brentford East,day,E,60.27,B,44.86,B,49.59,E,E,51.11,B,36.92,B,,E
+Lionel Primary School,school,osm-overpass-2026-12-16,OpenStreetMap contributors,ODbL,2,E05013607,Brentford East,day,E,56.15,B,42.95,B,,E,B,47.5,B,39.58,B,,B
+St Paul's Church of England Primary School,school,osm-overpass-2026-12-16,OpenStreetMap contributors,ODbL,3,E05013608,Brentford West,day,E,56.5,B,40.02,B,53.15,E,B,46.74,B,35.1,B,44.99,B
+Brentford School for Girls,school,osm-overpass-2026-12-16,OpenStreetMap contributors,ODbL,3,E05013608,Brentford West,day,B,52.52,B,40.54,B,51.71,B,B,43.96,B,35.1,B,,B
+Gunnersbury Catholic School,school,osm-overpass-2026-12-16,OpenStreetMap contributors,ODbL,3,E05013608,Brentford West,day,B,53.85,B,40.87,B,,B,B,45.66,B,35.47,B,,B
+Belmont Primary School,school,osm-overpass-2026-12-16,OpenStreetMap contributors,ODbL,4,E05013609,Chiswick Gunnersbury,day,B,53.05,E,55.5,B,,E,B,41.32,B,47.49,B,,B
+St. Mary's Catholic Primary School,school,osm-overpass-2026-12-16,OpenStreetMap contributors,ODbL,4,E05013609,Chiswick Gunnersbury,day,E,69.65,B,47.59,B,,E,E,61.38,B,39.89,B,,E
+The William Hogarth Primary School,school,osm-overpass-2026-12-16,OpenStreetMap contributors,ODbL,4,E05013609,Chiswick Gunnersbury,day,E,63.49,B,44.86,B,,E,E,55.25,B,41.26,B,,E
+,school,osm-overpass-2026-12-16,OpenStreetMap contributors,ODbL,14,E05013619,Heston West,day,B,52.45,B,43.43,B,49.78,B,B,44.67,B,35.21,B,,B
+Strand-on-the-Green Junior School,school,osm-overpass-2026-12-16,OpenStreetMap contributors,ODbL,6,E05013611,Chiswick Riverside,day,B,52.43,E,63.26,B,50.12,E,B,44.64,E,55.41,B,,E
+Grove Park Primary School,school,osm-overpass-2026-12-16,OpenStreetMap contributors,ODbL,6,E05013611,Chiswick Riverside,day,B,48.68,B,46.03,B,52.45,B,B,38.75,B,43.82,B,44.29,B
+Cavendish Primary School,school,osm-overpass-2026-12-16,OpenStreetMap contributors,ODbL,5,E05013610,Chiswick Homefields,day,E,56.09,B,43.54,B,54.11,E,B,48.11,B,37.68,B,46.16,B
+Hounslow Heath Infant and Nursery School,school,osm-overpass-2026-12-16,OpenStreetMap contributors,ODbL,19,E05013624,Hounslow West,day,E,58.32,B,41.23,E,62.38,E,B,45.82,B,35.39,E,54.28,E
+Hounslow Education Centre,school,osm-overpass-2026-12-16,OpenStreetMap contributors,ODbL,19,E05013624,Hounslow West,day,E,61.68,B,41.23,E,61.24,E,B,48.09,B,35.45,E,52.91,E
+Hounslow Heath Junior School,school,osm-overpass-2026-12-16,OpenStreetMap contributors,ODbL,19,E05013624,Hounslow West,day,B,47.95,B,41.23,E,62.66,E,B,38.25,B,35.39,E,54.67,E
+International School of London,school,osm-overpass-2026-12-16,OpenStreetMap contributors,ODbL,4,E05013609,Chiswick Gunnersbury,day,E,67.92,B,50.22,B,,E,E,59.77,B,42.6,B,,E
+Cranford Primary School,school,osm-overpass-2026-12-16,OpenStreetMap contributors,ODbL,7,E05013612,Cranford,day,B,47.1,B,40.09,E,59.73,E,B,39.17,B,36.54,B,49.94,B
+ArtsEd Day School & Sixth Form,school,osm-overpass-2026-12-16,OpenStreetMap contributors,ODbL,5,E05013610,Chiswick Homefields,day,E,66.46,B,46.36,B,,E,E,57.8,E,57.93,B,,E
+Heathfield House School,school,osm-overpass-2026-12-16,OpenStreetMap contributors,ODbL,4,E05013609,Chiswick Gunnersbury,day,E,66.81,B,47.44,B,,E,E,57.27,B,39.96,B,,E
+Our Lady and St John's Catholic Primary School,school,osm-overpass-2026-12-16,OpenStreetMap contributors,ODbL,3,E05013608,Brentford West,day,E,66.89,B,42.0,B,,E,E,57.85,B,35.56,B,,E
+Reach Academy Feltham,school,osm-overpass-2026-12-16,OpenStreetMap contributors,ODbL,10,E05013615,Hanworth Park,day,E,60.15,B,41.27,B,,E,E,50.3,B,35.0,B,,E
+The St Michael Steiner School,school,osm-overpass-2026-12-16,OpenStreetMap contributors,ODbL,11,E05013616,Hanworth Village,day,E,60.84,B,40.4,B,,E,E,51.96,B,35.59,B,,E
+Ashton House School,school,osm-overpass-2026-12-16,OpenStreetMap contributors,ODbL,21,E05013626,Osterley & Spring Grove,day,B,47.76,B,41.46,E,61.27,E,B,37.21,B,35.67,E,53.55,E
+Falcons Pre-Preparatory,school,osm-overpass-2026-12-16,OpenStreetMap contributors,ODbL,6,E05013611,Chiswick Riverside,day,E,56.16,B,46.5,B,49.77,E,B,46.37,B,38.41,B,,B
+,school,osm-overpass-2026-12-16,OpenStreetMap contributors,ODbL,10,E05013615,Hanworth Park,day,B,53.77,B,40.57,B,50.1,B,B,41.27,B,35.84,B,,B
+High Oaks Secondary,school,osm-overpass-2026-12-16,OpenStreetMap contributors,ODbL,13,E05013618,Heston East,day,E,59.68,B,48.62,E,61.65,E,E,51.07,B,40.48,E,53.91,E
+Nishkam School West London,school,osm-overpass-2026-12-16,OpenStreetMap contributors,ODbL,21,E05013626,Osterley & Spring Grove,day,B,54.42,B,48.95,B,52.77,B,B,46.42,B,41.04,B,44.19,B
+Strand-on-the-Green Infant and Nursery School,school,osm-overpass-2026-12-16,OpenStreetMap contributors,ODbL,6,E05013611,Chiswick Riverside,day,B,51.86,E,55.75,B,50.59,E,B,43.97,B,47.94,B,,B
+Kew House School,school,osm-overpass-2026-12-16,OpenStreetMap contributors,ODbL,6,E05013611,Chiswick Riverside,day,E,67.39,E,55.46,B,,E,E,59.18,B,49.36,B,,E
+Wellington Primary School - Junior Site,school,osm-overpass-2026-12-16,OpenStreetMap contributors,ODbL,12,E05013617,Heston Central,day,B,51.07,B,51.42,E,58.58,E,B,43.26,B,43.34,B,49.91,B
+Oak Hill Academy,school,osm-overpass-2026-12-16,OpenStreetMap contributors,ODbL,9,E05013614,Feltham West,day,E,58.68,B,43.48,B,,E,B,49.38,B,36.89,B,,B
+Edison Primary School,school,osm-overpass-2026-12-16,OpenStreetMap contributors,ODbL,12,E05013617,Heston Central,day,E,58.56,B,43.27,E,63.74,E,E,50.66,B,35.92,E,55.84,E
+Bolder Academy,school,osm-overpass-2026-12-16,OpenStreetMap contributors,ODbL,21,E05013626,Osterley & Spring Grove,day,B,50.57,B,52.23,B,49.72,B,B,42.68,B,44.08,B,,B
+The Woodbridge Park Education Service,school,osm-overpass-2026-12-16,OpenStreetMap contributors,ODbL,21,E05013626,Osterley & Spring Grove,day,B,53.34,B,51.6,E,60.24,E,B,40.82,B,43.14,E,52.5,E
+,school,osm-overpass-2026-12-16,OpenStreetMap contributors,ODbL,3,E05013608,Brentford West,day,E,67.08,B,40.02,B,53.36,E,E,57.87,B,36.29,B,45.23,E
+St Lawrence Catholic Primary School,school,osm-overpass-2026-12-16,OpenStreetMap contributors,ODbL,10,E05013615,Hanworth Park,day,E,62.15,B,40.62,B,49.47,E,E,52.23,B,35.18,B,,E
+Heston Primary School,school,osm-overpass-2026-12-16,OpenStreetMap contributors,ODbL,13,E05013618,Heston East,day,B,54.0,B,40.8,E,55.21,E,B,46.16,B,35.82,B,45.78,B
+Oak Heights Independent School,school,osm-overpass-2026-12-16,OpenStreetMap contributors,ODbL,15,E05013620,Hounslow Central,day,B,46.66,B,45.39,E,58.67,E,B,37.85,B,42.22,E,50.72,E
+Suffah Primary School,school,osm-overpass-2026-12-16,OpenStreetMap contributors,ODbL,17,E05013622,Hounslow Heath,day,E,57.73,B,40.08,E,56.85,E,B,48.64,B,35.04,B,47.49,B
+Woodbridge Park Education Service - KS4,school,osm-overpass-2026-12-16,OpenStreetMap contributors,ODbL,10,E05013615,Hanworth Park,day,B,47.02,B,53.2,B,52.63,B,B,38.99,B,45.27,B,,B
+Kew House School Sixth Form Annex,school,osm-overpass-2026-12-16,OpenStreetMap contributors,ODbL,6,E05013611,Chiswick Riverside,day,E,69.38,B,53.71,B,49.59,E,E,61.54,B,45.89,B,,E
+Springwest Academy,school,osm-overpass-2026-12-16,OpenStreetMap contributors,ODbL,10,E05013615,Hanworth Park,day,E,63.87,B,46.02,B,50.26,E,E,55.98,B,38.33,B,,E
+The Rise Free School,school,osm-overpass-2026-12-16,OpenStreetMap contributors,ODbL,10,E05013615,Hanworth Park,day,B,51.81,B,46.02,B,50.09,B,B,43.79,B,38.33,B,,B
+Logic Studio School,school,osm-overpass-2026-12-16,OpenStreetMap contributors,ODbL,10,E05013615,Hanworth Park,day,E,55.89,B,46.02,B,50.44,E,B,47.98,B,38.33,B,,B
+Unique Academy,school,osm-overpass-2026-12-16,OpenStreetMap contributors,ODbL,7,E05013612,Cranford,day,E,71.88,B,40.16,E,60.43,E,E,63.83,B,35.0,E,51.65,E
+Eagle Park School,school,osm-overpass-2026-12-16,OpenStreetMap contributors,ODbL,4,E05013609,Chiswick Gunnersbury,day,B,53.26,B,45.67,B,,B,B,44.28,B,38.6,B,,B
+12 & 14/Maryville Care Home,nursing_home,os-openmap-local-tq-2026-10,Ordnance Survey,OGL,22,E05013627,Syon & Brentford Lock,day_and_night,B,51.11,B,40.42,B,53.54,B,B,41.89,B,36.16,B,45.41,B
+Ash Grove,nursing_home,os-openmap-local-tq-2026-10,Ordnance Survey,OGL,19,E05013624,Hounslow West,day_and_night,E,68.88,B,40.51,E,64.73,E,E,59.76,B,35.39,E,56.87,E
+Atfield House Nursing Home,nursing_home,os-openmap-local-tq-2026-10,Ordnance Survey,OGL,20,E05013625,Isleworth,day_and_night,E,65.06,B,40.43,E,56.72,E,E,56.29,B,35.2,B,48.69,E
+Bridgewater House,nursing_home,os-openmap-local-tq-2026-10,Ordnance Survey,OGL,20,E05013625,Isleworth,day_and_night,E,66.25,B,41.72,E,58.45,E,E,58.27,B,35.83,E,50.73,E
+Bristol Court,nursing_home,os-openmap-local-tq-2026-10,Ordnance Survey,OGL,8,E05013613,Feltham North,day_and_night,B,46.81,B,42.29,B,51.47,B,B,46.62,B,35.84,B,,B
+Charlotte House,nursing_home,os-openmap-local-tq-2026-10,Ordnance Survey,OGL,20,E05013625,Isleworth,day_and_night,B,54.34,B,40.13,E,56.97,E,B,42.45,B,36.18,B,49.03,B
+Cloisters Nursing Home,nursing_home,os-openmap-local-tq-2026-10,Ordnance Survey,OGL,19,E05013624,Hounslow West,day_and_night,E,67.86,B,40.79,E,60.19,E,E,58.15,B,36.46,E,52.28,E
+Coniston Lodge,nursing_home,os-openmap-local-tq-2026-10,Ordnance Survey,OGL,8,E05013613,Feltham North,day_and_night,B,51.95,B,47.7,B,51.74,B,B,42.53,B,39.8,B,,B
+St Mary's Convent and Nursing Home,nursing_home,os-openmap-local-tq-2026-10,Ordnance Survey,OGL,5,E05013610,Chiswick Homefields,day_and_night,E,60.35,B,46.98,B,51.51,E,E,50.82,B,39.31,B,,E
+Vicarage Farm Nursing Home,nursing_home,os-openmap-local-tq-2026-10,Ordnance Survey,OGL,12,E05013617,Heston Central,day_and_night,B,50.51,B,40.24,E,64.61,E,B,42.26,B,35.31,E,56.7,E
+West Middlesex University Hospital,hospital,os-openmap-local-tq-2026-10,Ordnance Survey,OGL,22,E05013627,Syon & Brentford Lock,day_and_night,B,47.63,B,40.9,E,57.62,E,B,47.43,B,35.22,B,49.74,B
