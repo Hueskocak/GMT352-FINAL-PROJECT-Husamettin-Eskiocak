@@ -4,9 +4,11 @@
 >
 > The Hounslow extracts contain unresolved background cells and incomplete coverage. This revision distinguishes exposed, below-threshold and unknown locations. It separates WHO health reporting from END ranking, gives population bounds and reports uncertainty beside every score. Zero-coded road and railway cells receive an estimated level from their surroundings. Fixed weights govern multi-criteria decision analysis (MCDA). The design reports four measures of intervention benefit and expands the data model from 9 to 12 entities.
 
+> **Status, 28 December 2026.** This is the design document written before implementation. Where the implementation differs, a **Week 3** note marks the place, and the [Week 3 report](GMT352_Week_3.md#changes-from-the-weeks-12-specification) lists all changes. The web interface, accounts and complaint portal described here are design requirements; only the database, analysis and queries were built.
+
 **Hüsamettin Eskiocak** · Hacettepe University · Department of Geomatics Engineering  
 **GMT 352 · Geographical Information Systems** · Final project · Weeks 1 and 2 · Original specification dated 15 December 2026  
-**Pilot area** · London Borough of Hounslow, England · **Tools** · QGIS and PostgreSQL/PostGIS  
+**Pilot area** · London Borough of Hounslow, England · **Tools** · PostgreSQL/PostGIS and Python; the layers can be opened in QGIS  
 [Project repository](https://github.com/Hueskocak/GMT352-FINAL-PROJECT-Husamettin-Eskiocak) · [Week 1 proposal at its first commit](https://github.com/Hueskocak/GMT352-FINAL-PROJECT-Husamettin-Eskiocak/blob/1501383ebeef42dab009e8a17b1c54a4c14317c2/README.md)
 
 **Which Hounslow wards should the municipality investigate first, and how many residents would still be exposed after an intervention?**
@@ -32,7 +34,7 @@ These are course milestones. The first visible [repository commit](https://githu
 
 A busy road may expose thousands of residents to moderate noise. A smaller community under a flight path may experience much higher levels at night. Ranking neighbourhoods by the loudest location alone overlooks how many people live there. Ranking them by population alone can overlook severe exposure in smaller communities.
 
-Municipal planners will use QGIS and PostGIS to compare outdoor noise around homes and estimate how many residents each source affects. The [European Environment Agency](https://www.eea.europa.eu/en/analysis/publications/environmental-noise-in-europe-2025) estimates that road traffic exposes 92 million people in Europe to levels above the 55 dB Lden END reporting threshold. The corresponding estimates are 18 million for rail and 2.6 million for aircraft. A resident can belong to more than one group. Section 1.3 lists the WHO reference values for individual sources. The [EEA's 2025 assessment](https://www.eea.europa.eu/en/newsroom/news/europeans-exposed-to-harmful-noise-pollution-levels/) finds that more than 20% of Europeans are exposed above END reporting thresholds and more than 30% above the stricter WHO recommendations. [Among environmental health threats](https://www.eea.europa.eu/en/analysis/publications/environmental-noise-in-europe-2025), transport noise ranks in the top three, behind air pollution and temperature-related factors. The problem is therefore common to cities everywhere, while Hounslow provides a demanding test because road, rail and aircraft sources overlap.
+Municipal planners can use PostGIS, with QGIS as a viewer, to compare outdoor noise around homes and estimate how many residents each source affects. The [European Environment Agency](https://www.eea.europa.eu/en/analysis/publications/environmental-noise-in-europe-2025) estimates that road traffic exposes 92 million people in Europe to levels above the 55 dB Lden END reporting threshold. The corresponding estimates are 18 million for rail and 2.6 million for aircraft. A resident can belong to more than one group. Section 1.3 lists the WHO reference values for individual sources. The [EEA's 2025 assessment](https://www.eea.europa.eu/en/newsroom/news/europeans-exposed-to-harmful-noise-pollution-levels/) finds that more than 20% of Europeans are exposed above END reporting thresholds and more than 30% above the stricter WHO recommendations. [Among environmental health threats](https://www.eea.europa.eu/en/analysis/publications/environmental-noise-in-europe-2025), transport noise ranks in the top three, behind air pollution and temperature-related factors. The problem is therefore common to cities everywhere, while Hounslow provides a demanding test because road, rail and aircraft sources overlap.
 
 [Hounslow’s Tall Building Study, Section 4.6.4](https://www.hounslow.gov.uk/downloads/file/13810/hounslow-tall-building-study-2024-compressed-1-#page=38) identifies Heathrow flight paths and major road corridors, including the M4 and A4, as local noise sources. The pilot will examine road, rail and aircraft layers wherever they provide sufficient evidence. Another municipality can apply the same process with its own reporting boundaries, maps, population grid and guidance.
 
@@ -60,7 +62,7 @@ A zero or unknown denominator makes the corresponding percentage unavailable. Fo
 - **Privacy.** An event location, time or free-text description could identify someone even without a name. Treat reports as restricted records. Limit public disclosure, review small counts and apply a documented retention schedule. The pilot follows the design principles in the ICO guidance on [identifiability](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-sharing/anonymisation/how-do-we-ensure-anonymisation-is-effective/) and [storage limitation](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-protection-principles/a-guide-to-the-data-protection-principles/storage-limitation/).
 - **Accountability.** Keep the submitter and decision-maker separate. Record reasons for decisions, including departures from the recommended order. Keep severe exposure visible in small communities and do not give additional weight to areas with more active complainants.
 - **Regulatory context.** Use the [English strategic noise mapping framework](https://www.gov.uk/government/publications/strategic-noise-mapping-2022/explaining-the-2022-noise-maps) for the pilot. Identify the authority, jurisdiction, effective date and purpose of any legally binding limit separately from a health guideline.
-- **Licensing.** Keep the licence and attribution for every release. Credit Defra, ONS, WorldPop and [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) where their data are used. Use the Open Government Licence identified on the Defra releases. Keep the attribution required by each ONS and WorldPop release. Apply ODbL attribution and any applicable share-alike terms when distributing OpenStreetMap data or derived databases. Review licence compatibility before publishing combined layers.
+- **Licensing.** Keep the licence and attribution for every release. Credit Defra, ONS, Ordnance Survey, the Care Quality Commission and [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright) where their data are used. Use the Open Government Licence identified on the Defra releases. Keep the attribution required by each release. WorldPop was planned but not used in Week 3. Apply ODbL attribution and any applicable share-alike terms when distributing OpenStreetMap data or derived databases. Review licence compatibility before publishing combined layers.
 - **Handling reports.** Use synthetic complaints in the course database. Before any live collection, the operator must document its purpose and [lawful basis under the UK GDPR](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-protection-principles/a-guide-to-the-data-protection-principles/lawfulness-fairness-and-transparency/), inform residents, set a retention period, assess privacy risks and restrict access. Verification does not guarantee anonymity. Apply the ICO principles of [data minimisation](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-protection-principles/a-guide-to-the-data-protection-principles/data-minimisation/) and [data protection by design](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/accountability-and-governance/guide-to-accountability-and-governance/data-protection-by-design-and-by-default/).
 - **Indoor exposure.** The main analysis uses residential outdoor levels. A separate sensitivity exercise could test assumptions about [window position and insulation](https://pubmed.ncbi.nlm.nih.gov/29346318/). The system has no evidence about individual dwellings or time spent outdoors.
 
@@ -157,16 +159,16 @@ For each source and indicator, give every zero-coded cell an **estimated level**
 
 | Location of the zero-coded cell | Estimated level |
 |---|---|
-| Inside an OSM building footprint | The highest valid level in the building's *ring*: the grid cells whose centres lie outside the footprint and within 20 m of it. If the ring holds no valid level, apply the rule for other cells. |
+| Inside a building footprint (Ordnance Survey in Week 3) | The highest valid level in the building's *ring*: the grid cells whose centres lie outside the footprint and within 20 m of it. If the ring holds no valid level, apply the rule for other cells. |
 | Anywhere else | The level of the nearest valid cell, measured between cell centres. Where several valid cells are equally near, use the highest. |
 
 Compare the estimate with the screening threshold of the scenario. At or above the threshold gives E and below it gives B. Use U only where the supplied extent cuts the evidence: a zero cell lies closer to the raster boundary than to any valid level, or part of a building's ring lies beyond the extent and no valid ring level reaches the threshold.
 
-The building rule follows the END exposure assessment, which counts residents [4 m above the ground at the most exposed façade](https://www.epa.ie/publications/monitoring--assessment/noise/EPA_Env_Noise_Reg2006_RevSe10_Oct2017.pdf). A masked building therefore takes the level of its loudest surroundings. The nearest-level rule fits both explanations for a zero. Far from a source, the nearest valid cell lies on the reporting floor of about 40 dB Lden or 35 dB Lnight, so the zero becomes B. Beside a loud source, a masked cell inherits the loud level and becomes E, however wide the masked strip.
+The building rule follows the END exposure assessment (Annex VI), which counts residents [4 m above the ground at the most exposed façade](https://www.legislation.gov.uk/eudr/2002/49/pdfs/eudr_20020049_adopted_en.pdf). A masked building therefore takes the level of its loudest surroundings. The nearest-level rule fits both explanations for a zero. Far from a source, the nearest valid cell lies on the reporting floor of about 40 dB Lden or 35 dB Lnight, so the zero becomes B. Beside a loud source, a masked cell inherits the loud level and becomes E, however wide the masked strip.
 
 For example, a house 1 km from the nearest railway has no valid rail level in its ring. Its nearest valid level is about 40 dB, so its rail state is B in both scenarios. A house beside a railway viaduct whose ring reaches 62 dB Lden takes 62 dB and is E under END. Estimates are not measurements. Report the share of E residents that rests on estimated levels with every result. The 20 m ring and the use of the maximum are project assumptions tested in Section 10.4.
 
-**Planned check for Week 3.** For each source and indicator, report the shares of zero-coded cells estimated E and B in each scenario and the share left U, separately for building and other cells. Report the distribution of the estimated levels and the share of E residents resting on them. These results are pending. The four-neighbour inspection below describes raster edges and serves a separate purpose.
+**Check completed in Week 3.** For each source and indicator, report the shares of zero-coded cells estimated E and B in each scenario and the share left U, separately for building and other cells. Report the distribution of the estimated levels and the share of E residents resting on them. The results are in the [Week 3 report](GMT352_Week_3.md#method-review). The four-neighbour inspection below describes raster edges and serves a separate purpose.
 
 #### Sensitive facilities
 
@@ -241,6 +243,8 @@ Page 38 of the plan notes that population estimates from the ONS-based data used
 The published resident figures refer to the entire airport contour. They are separate from the Hounslow pixel diagnostics. Compatible 2019 spatial data remain **unverified**. Use the published tables for external comparison only. Do not reconstruct ward-level contours or populations from airport-wide totals.
 
 #### Population validation
+
+**Week 3:** not needed. Census 2021 residents replaced WorldPop as the input, so there is no separate estimate to validate. The planned method is kept for the record.
 
 For each ward, compare the WorldPop estimate W with the Census 2021 usual-resident population P on compatible boundaries. For a positive reference population, the absolute relative error in percent is
 
@@ -643,7 +647,7 @@ erDiagram
         bigint grid_id PK
         numeric population
         text population_type
-        Polygon geom
+        MultiPolygon geom
     }
     NoisePolygon {
         bigint polygon_id PK
@@ -932,7 +936,7 @@ Generate at least **200 labelled synthetic rows in each of the 12 tables**, a mi
 | List complaints sharing a field investigation. | One set of findings, distinct tracking codes and individual outcomes. |
 | Compare intervention alternatives and trace a revision. | Original baseline, earlier proposal and dated review actions remain accessible. |
 
-These are planned database acceptance cases. The pixel checks in Section 1.2 and the logic tests in Verification and handover are independent of the Week 3 PostGIS queries and performance benchmarks.
+These are the acceptance cases planned before Week 3. All six queries were implemented, see the [Week 3 report](GMT352_Week_3.md#queries-and-first-insights). The pixel checks in Section 1.2 and the logic tests in Verification and handover are independent of the Week 3 PostGIS queries and performance benchmarks.
 
 ## 7. Use Case Diagram
 
@@ -1279,6 +1283,8 @@ $$
 
 ### 10.4. Worked example and sensitivity tests
 
+**Week 3:** the tests below were run on the Hounslow data. Results are in the [Week 3 report](GMT352_Week_3.md#method-review).
+
 The three fictional wards below have complete evidence. The six inputs have already been normalised. The example illustrates the calculation without implying that any Hounslow ward qualifies.
 
 | Ward | C1 | C2 | C3 | C4 | C5 | C6 |
@@ -1397,7 +1403,7 @@ The three states across three sources generate 27 ordered combinations. An indep
 | U | U | B | U | 0 | 1 |
 | U | U | U | U | 0 | 1 |
 
-Across all 27 cases the rule returns **19 E, 1 B and 7 U**. The multiple-source minimum includes 7 cases and the maximum includes 20. A 1 includes the spatial unit once. For example, E/B/U establishes exposure but leaves a second source possible. B/U/U leaves both combined exposure and multiple-source exposure unresolved. Repeat these checks in the Week 3 database.
+Across all 27 cases the rule returns **19 E, 1 B and 7 U**. The multiple-source minimum includes 7 cases and the maximum includes 20. A 1 includes the spatial unit once. For example, E/B/U establishes exposure but leaves a second source possible. B/U/U leaves both combined exposure and multiple-source exposure unresolved. The Week 3 [check script](../checks/planned_tests.py) repeats all 27 cases with no mismatch.
 
 ### Design checks for implementation
 
@@ -1408,8 +1414,8 @@ Across all 27 cases the rule returns **19 E, 1 B and 7 U**. The multiple-source 
 | A Heathrow gap is known to result from the observed reporting floor. | Treat the 49 and 44 dB floors as unresolved for WHO and below the END reporting thresholds for the corresponding indicators. | Section 1.2, BR-05 |
 | A gap has an unknown cause or falls outside the model or extract. | Preserve U for that source in both scenarios. A different source can still establish combined E. | FR-13, BR-05, BR-08 |
 | A road or railway zero outside buildings has its nearest valid level exactly at the screening threshold. | Take that level and classify E, flagged as estimated. | Section 1.2, FR-13 |
-| A zero inside an OSM building has only levels below the threshold within its 20 m ring, or none, and its nearest valid level is also below, such as a house far from any railway. | Classify B, flagged as estimated. | Section 1.2, BR-05 |
-| A zero inside an OSM building has a valid level at or above the threshold within its 20 m ring. | Take the ring maximum and classify E, flagged as estimated. | Section 1.2, BR-05 |
+| A zero inside a building has only levels below the threshold within its 20 m ring, or none, and its nearest valid level is also below, such as a house far from any railway. | Classify B, flagged as estimated. | Section 1.2, BR-05 |
+| A zero inside a building has a valid level at or above the threshold within its 20 m ring. | Take the ring maximum and classify E, flagged as estimated. | Section 1.2, BR-05 |
 | Part of a building's ring lies beyond the raster and no valid ring level reaches the threshold. | Return U for that source. | Section 1.2, BR-05 |
 | A zero far from any railway has a nearest valid rail level of about 40 dB. | Classify B, flagged as estimated. | Section 1.2, NFR-08 |
 | A masked strip several cells wide runs along a loud road. | Each cell takes its nearest valid level, so the whole strip inherits the loud edge and is classified E. | Section 1.2, BR-05 |
@@ -1435,7 +1441,9 @@ Across all 27 cases the rule returns **19 E, 1 B and 7 U**. The multiple-source 
 | The combined state changes from E to U or U to B. | Report possible benefits separately. Exclude them from the cost denominator. | BR-46–47 |
 | There are no definite beneficiaries. | Display an unavailable cost per definite beneficiary. | FR-37, BR-47 |
 
-### Scope of the next milestone
+### Scope of the next milestone (as planned for Week 3)
+
+**Completed.** See the [Week 3 report](GMT352_Week_3.md) and the [final report](GMT352_Final_Report.pdf).
 
 The course schedule places database realisation and queries on **22 December**. Implement the 12 tables and the six query objectives in Section 6.5. Generate at least 200 labelled synthetic records per table, totalling at least 2,400. Integrate the real Hounslow wards in separate runs. Report the zero estimation shares and the share of E residents resting on estimated levels, as specified in Section 1.2. Complete the Census comparison, population-weighted bounds, confidence labels and criterion distribution review before reporting priority results. Record the PostGIS query and test outcomes.
 

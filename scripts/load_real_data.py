@@ -47,7 +47,7 @@ INPUTS = {
     "population": "ONS Census 2021 TS001 usual residents by output area (Nomis NM_2021_1); OA 2021 BFE V9 clipped to wards",
     "noise": {f"{s}_{i}": f for (s, i), f in RASTERS.items()},
     "noise_provider": "Defra Strategic Noise Mapping Round 4 (2021)",
-    "facilities": "OpenStreetMap schools (Overpass, 16 Dec 2026); Ordnance Survey OpenMap Local Important Building",
+    "facilities": "OpenStreetMap schools (Overpass, 16 Dec 2026); Ordnance Survey OpenMap Local Important Building, checked against the CQC register (1 Dec 2026)",
     "buildings": "Ordnance Survey OpenMap Local Building (TQ)",
 }
 

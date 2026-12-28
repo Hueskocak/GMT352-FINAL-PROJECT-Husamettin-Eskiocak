@@ -144,7 +144,7 @@ JOIN citizen_complaint m ON m.investigation_group_id = lead.complaint_id
 JOIN analysis_zone z ON z.zone_id = lead.zone_id
 WHERE lead.investigation IS NOT NULL
 GROUP BY lead.complaint_id, z.ward_name, lead.investigation, lead.status, lead.geom
-ORDER BY complaints_in_group DESC;
+ORDER BY complaints_in_group DESC, lead.complaint_id;
 
 \echo '\n--- Q5b · Complaints never change the official score (expected: identical scores before and after) ---'
 SELECT z.ward_name AS ward, count(c.*) AS complaints, round(p.score, 1) AS official_score
@@ -154,7 +154,7 @@ JOIN analysis_zone z USING (zone_id)
 LEFT JOIN citizen_complaint c ON c.zone_id = z.zone_id
 WHERE NOT p.is_synthetic AND p.result_mode = 'official'
 GROUP BY z.ward_name, p.score
-ORDER BY complaints DESC
+ORDER BY complaints DESC, z.ward_name
 LIMIT 5;
 
 -- ---------------------------------------------------------------------
