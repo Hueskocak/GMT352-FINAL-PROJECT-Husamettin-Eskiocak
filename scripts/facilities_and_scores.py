@@ -5,7 +5,8 @@ Implements Section 1.2 (sensitive facilities) and Section 10.2-10.3 of the speci
 Facilities
   schools                      : OpenStreetMap (amenity=school), representative points
   hospitals, care accommodation: Ordnance Survey OpenMap Local "Important Building"
-                                 (Hospital, Medical Care Accommodation, Hospice), one point per named site
+                                 (Hospital, Medical Care Accommodation, Hospice), one point per named site,
+                                 checked against the CQC register (HSCA Active Locations, 1 December 2026)
 Each facility takes the maximum level within 15 m of its point for each source and indicator.
 
 Usage: python facilities_and_scores.py DATA_DIR OUT_DIR
@@ -50,6 +51,12 @@ ib["facility_type"] = np.where(ib["CLASSIFICA"] == "Hospital", "hospital", "nurs
 sites = ib.dissolve(by=["DISTNAME", "facility_type"]).reset_index()   # one site per name and type
 sites["geometry"] = sites.geometry.representative_point()
 sites = sites.rename(columns={"DISTNAME": "facility_name"})
+# Two OS "Medical Care Accommodation" sites are not registered with the Care Quality Commission as care
+# homes. The CQC register lists only homecare agencies at these addresses, so they are not nursing homes.
+NOT_CARE_HOMES = {"Bridgewater House", "Bristol Court"}
+missing = NOT_CARE_HOMES - set(sites["facility_name"])
+assert not missing, f"expected OS sites not found: {missing}"
+sites = sites[~sites["facility_name"].isin(NOT_CARE_HOMES)]
 sites["dataset_key"] = "os-openmap-local-tq-2026-10"
 sites["provider"] = "Ordnance Survey"
 sites["licence"] = "OGL"

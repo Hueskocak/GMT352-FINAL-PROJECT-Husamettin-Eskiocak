@@ -1,6 +1,6 @@
 # Week 3 · Database realisation, real data and queries
 
-**GMT 352 · Final project** · Hüsamettin Eskiocak · 16 December 2026  
+**GMT 352 · Final project** · Hüsamettin Eskiocak · 16 December 2026, updated 28 December 2026  
 Pilot area: London Borough of Hounslow (22 wards, 288,170 residents)
 
 This document reports the Week 3 milestone: the PostgreSQL/PostGIS implementation of the 12-entity design in [`GMT352_Weeks_1_and_2.md`](GMT352_Weeks_1_and_2.md), the integration of real data, labelled synthetic records and six queries with first insights.
@@ -42,7 +42,7 @@ Tested with PostgreSQL 16 and PostGIS 3.4. The pipeline takes about 10 seconds o
 | Residents | Census 2021 TS001 usual residents by output area (Nomis `NM_2021_1`), output areas 2021 BFE V9 clipped to the ward layer | 777 output areas, 288,170 residents |
 | Outdoor noise | Defra Strategic Noise Mapping Round 4 (2021): all roads, all railways and Heathrow, Lden and Lnight, 10 m grid | 70,910 band polygons |
 | Schools | OpenStreetMap (`amenity=school`), Overpass export of 16 December 2026 | 99 |
-| Hospitals and care homes | Ordnance Survey OpenMap Local, Important Building (`Hospital`, `Medical Care Accommodation`, `Hospice`), one point per named site | 1 hospital, 10 care sites |
+| Hospitals and care homes | Ordnance Survey OpenMap Local, Important Building (`Hospital`, `Medical Care Accommodation`, `Hospice`), one point per named site, checked against the [CQC register](https://www.cqc.org.uk/about-us/transparency/using-cqc-data) of 1 December 2026 | 1 hospital, 8 nursing homes |
 | Buildings | Ordnance Survey OpenMap Local, Building (tile TQ) | 85,638 footprints used by the zero rule and the population allocation |
 
 The six noise rasters reproduce every statistic in Section 1.2 of the specification exactly.
@@ -52,7 +52,7 @@ The six noise rasters reproduce every statistic in Section 1.2 of the specificat
 | Specification | Implementation | Reason |
 |---|---|---|
 | WorldPop 2021 grid, validated against Census 2021 | Census 2021 output areas as the population cells | The WorldPop file server refused connections from the work environment. Census output areas are official, average about 370 residents in Hounslow and make the WorldPop–Census comparison unnecessary. |
-| OSM buildings and facilities | Ordnance Survey buildings; OS hospitals and care sites; OSM schools | OSM recorded only one care home and tagged a medical centre as a hospital. The Ordnance Survey layers are official and complete for these types. |
+| OSM buildings and facilities | Ordnance Survey buildings; OS hospitals and care sites; OSM schools | OSM recorded only one care home and tagged a medical centre as a hospital. The Ordnance Survey layers are official. The CQC check removed two sites, Bridgewater House and Bristol Court, which are registered only as homecare agencies, and found no missing nursing home site. |
 | WorldPop grid cells in `PopulationGrid` | Output-area polygons, with the area code in a new `cell_code` column and `resolution_m` left null | Irregular cells, as allowed in Section 6.2. |
 | Lower-confidence label in BR-24 | New Boolean column `PriorityAssessment.lower_confidence` | The label introduced in Revision 1 needed a field. |
 | BR-09: residents spread uniformly over each population cell | Residents spread uniformly over the **residential building cells** of each output area: 10 m cells whose centre lies inside an Ordnance Survey building, excluding non-residential Important Buildings (schools, places of worship, stations, airport buildings and similar). Care homes and hospices stay residential because Census usual residents include them. | Uniform spreading placed 77% of residents on roads, railways, parks and gardens, which are the loudest or the quietest cells. Building cells match the END practice of counting residents in dwellings; building cells inside the footprint take the loudest level within 20 m, which approximates the most exposed façade. Every output area contains residential building cells, so no fallback was needed. |
@@ -68,7 +68,7 @@ All rows produced by the generator carry `is_synthetic = true`. Synthetic zones 
 | analysis_zone | 22 | 200 | 222 |
 | population_grid | 777 | 200 | 977 |
 | noise_polygon | 70,910 | 200 | 71,110 |
-| sensitive_facility | 110 | 200 | 310 |
+| sensitive_facility | 108 | 200 | 308 |
 | citizen_complaint | 0 | 220 | 220 |
 | analysis_run | 2 | 200 | 202 |
 | config_version | 1 | 200 | 201 |
@@ -76,7 +76,7 @@ All rows produced by the generator carry `is_synthetic = true`. Synthetic zones 
 | exposure_result | 352 | 400 | 752 |
 | priority_assessment | 66 | 260 | 326 |
 | mitigation_proposal | 0 | 220 | 220 |
-| decision | 0 | 250 | 250 |
+| decision | 0 | 252 | 252 |
 
 ### Constraint tests
 
@@ -97,9 +97,9 @@ By source, aircraft exposes more residents than road traffic even in the pandemi
 
 **Q2 · Multiple-source exposure.** In Hounslow Central, 56% of the exposed residents face two or more sources; in five of the ten listed wards the share exceeds 40%. Aircraft is the dominant source in every one of them. A road-only intervention there would leave most residents exposed, which is exactly the situation the four benefit measures are designed to reveal.
 
-**Q3 · Sensitive facilities (PostGIS `ST_DWithin`, 15 m).** Six of the eleven hospitals and care sites exceed 50 dB Lnight outdoors; the two Hounslow West care homes reach the 60 dB band from road traffic. 80 of 99 schools (81%) lie within 15 m of the 55 dB Lden band. West Middlesex University Hospital stays below 50 dB Lnight within 15 m of its representative point, which falls inside the large hospital footprint; the result illustrates the point-sampling limitation noted in Section 1.2.
+**Q3 · Sensitive facilities (PostGIS `ST_DWithin`, 15 m).** Five of the nine hospitals and nursing homes reach 50 dB Lnight outdoors; the two Hounslow West care homes reach the 60 dB band from road traffic. 80 of 99 schools (81%) lie within 15 m of the 55 dB Lden band. West Middlesex University Hospital stays below 50 dB Lnight within 15 m of its representative point, which falls inside the large hospital footprint; the result illustrates the point-sampling limitation noted in Section 1.2.
 
-**Q4 · Official and exploratory rankings.** The first-review wards are Hounslow West (89.9), Heston Central (74.3), Isleworth (69.4), Hounslow Heath (68.7) and Cranford (67.0). Equal weights keep the same five wards on top and move no ward by more than two places. Entropy weights give 79.3% of the weight to sensitive facilities, because only four wards contain an exposed hospital or care home, and move Chiswick Homefields from 11th to 4th. This is the instability anticipated in Section 10.4 and supports fixed, approved weights for the official ranking. The governance check confirms that every official score uses an independently approved configuration.
+**Q4 · Official and exploratory rankings.** The first-review wards are Hounslow West (89.9), Heston Central (84.3), Isleworth (69.4), Hounslow Heath (68.7) and Cranford (67.0). Equal weights keep the same five wards on top and move no ward by more than one place. Entropy weights give 78.8% of the weight to sensitive facilities, because only four wards contain an exposed hospital or care home, and move Chiswick Homefields from 8th to 4th. This is the instability anticipated in Section 10.4 and supports fixed, approved weights for the official ranking. The governance check confirms that every official score uses an independently approved configuration.
 
 **Q5 · Shared investigations (synthetic).** Eight lead complaints carry one set of findings for 10–15 linked complaints each, every complaint with its own private tracking code and outcome. A spatial join places seven of the eight leads in the 55–65 dB aircraft Lden bands; the Bedfont lead lies outside the mapped aircraft contours. Complaint counts per ward do not enter the official score (BR-25): Feltham North has as many complaints as any ward (20) but ranks 17th.
 
@@ -128,9 +128,11 @@ After the first run, each methodological choice was tested by changing it and re
 
 The change lowers road exposure most, as expected, because road cells themselves no longer hold residents. The ranking is robust to it.
 
-**Criterion C5 is the most influential.** Only four wards contain a hospital or care home above 50 dB Lnight, yet the criterion carries 20 points, and one site is worth 10. Without C5 (other weights rescaled), Isleworth falls from 3rd to 11th and Chiswick Homefields from 11th to 16th. Ordnance Survey lists only eleven hospital and care sites in the borough, so the list may be incomplete. Checking it against the Care Quality Commission register of care homes is the first validation step for the final report.
+**Criterion C5 is the most influential.** Only four wards contain a hospital or nursing home at or above 50 dB Lnight, yet the criterion carries 20 points. Its 95th percentile reference is one site, so a single exposed site earns all 20. Without C5 (other weights rescaled), Isleworth falls from 3rd to 11th and Chiswick Homefields from 8th to 16th.
 
-**C3 and C4 overlap.** The day and night exposed shares correlate at r = 0.95. Removing C3 moves no ward by more than one place, so the overlap does not distort the ranking, but together the two criteria count one dimension twice.
+**Care sites checked against the CQC register.** The Care Quality Commission lists every regulated care location in England. The check removed two Ordnance Survey sites that are not care homes, which raised Heston Central from 74.3 to 84.3 and moved Chiswick Homefields from 11th to 8th. The first-review wards and their order did not change. The register also lists small residential care homes without nursing, which the specification does not count. Counting them all, located by postcode, would move Isleworth from 3rd to 9th and Osterley & Spring Grove from 7th to 2nd, so the definition of C5 should be agreed with the municipality.
+
+**C3 and C4 overlap.** The day and night exposed shares correlate at r = 0.95. Removing C3 moves no ward by more than two places, so the overlap does not distort the ranking, but together the two criteria count one dimension twice.
 
 **Effective weights differ from nominal weights.** C1, C2 and C5 are scaled to their 95th percentile, while C3, C4 and C6 enter as raw fractions. As a result C6 never exceeds 5.6 of its 10 points (the highest multiple-source share is 56%) and C3 contributes at least 3.4 points to every ward. The weights in Section 10 therefore describe the maximum contribution of each criterion, not its actual influence.
 
@@ -147,4 +149,4 @@ The change lowers road exposure most, as expected, because road cells themselves
 
 ## Next step
 
-The final report (maximum ten pages) is due on 27 December at 23:59 on HADI.
+The [final report](GMT352_Final_Report.pdf) summarises the whole project in ten pages.

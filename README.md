@@ -4,13 +4,13 @@
 **GMT 352 · Geographical Information Systems** · Final project  
 **Pilot area** · London Borough of Hounslow, England · **Tools** · QGIS and PostgreSQL/PostGIS
 
-> This page is a short summary. The complete Weeks 1–2 specification, with all requirements, business rules, diagrams, methods and sources, is in [`docs/GMT352_Weeks_1_and_2.md`](docs/GMT352_Weeks_1_and_2.md).
+> This page is a short summary. The [final report](docs/GMT352_Final_Report.pdf) presents the whole project in ten pages. The complete Weeks 1–2 specification, with all requirements, business rules, diagrams, methods and sources, is in [`docs/GMT352_Weeks_1_and_2.md`](docs/GMT352_Weeks_1_and_2.md).
 
 ## The question
 
 **Which wards should a municipality investigate first for transport noise, and how many residents would still be exposed after an intervention?**
 
-A busy road may expose thousands of people to moderate noise, while a small community under a flight path faces much higher levels at night. A road barrier can cut traffic noise while aircraft still pass overhead. The system combines road, rail and aircraft noise maps with a population grid so that planners can see both the improvement and the exposure that remains.
+A busy road may expose thousands of people to moderate noise, while a small community under a flight path faces much higher levels at night. A road barrier can cut traffic noise while aircraft still pass overhead. The system combines road, rail and aircraft noise maps with census population so that planners can see both the improvement and the exposure that remains.
 
 Transport noise is a problem shared by cities everywhere. The European Environment Agency estimates that more than one in five Europeans live above the END reporting thresholds, and ranks transport noise among the top three environmental health risks in Europe. Hounslow is a demanding test case because road, rail and Heathrow aircraft noise overlap.
 
@@ -53,11 +53,13 @@ Citizen complaints are handled in a separate, privacy-protecting workflow and ne
 | Week 1 · Problem, SDGs, legal and ethical aspects, initial requirements | Done. The original proposal is kept in the first commit. |
 | Week 2 · Detailed requirements and design diagrams | Done (Revision 1, 16 December 2026). |
 | Week 3 · Database with at least 200 rows per table, real data and queries (22 December) | Done. See the [Week 3 report](docs/GMT352_Week_3.md). |
-| Final report, maximum ten pages (27 December) | Planned |
+| Final report, maximum ten pages (27 December) | Done. See the [final report](docs/GMT352_Final_Report.pdf). |
 
-## First results (Week 3)
+## Results
 
 Under the END thresholds, 75% of Hounslow's 288,170 residents live above 55 dB Lden and 49% above 50 dB Lnight (2021). Aircraft exposes more residents than road traffic, and at least one in five residents is exposed to two or more sources. The first-review wards are **Hounslow West, Heston Central, Isleworth, Hounslow Heath and Cranford**. Details, all six queries and a review of the method are in the [Week 3 report](docs/GMT352_Week_3.md).
+
+![Official priority classes](docs/figures/Map_priority_classes.png)
 
 ## Main limitations
 
@@ -73,11 +75,13 @@ Under the END thresholds, 75% of Hounslow's 288,170 residents live above 55 dB L
 README.md                          this summary
 docs/GMT352_Weeks_1_and_2.md       full Weeks 1–2 specification
 docs/GMT352_Week_3.md              Week 3 report: database, real data, queries and first insights
+docs/GMT352_Final_Report.pdf       ten-page final report
+docs/figures/                      maps and diagrams of the final report
 docs/diagrams/                     UML use case diagrams (draw.io file and PNG exports)
 sql/                               schema, constraint tests and the six queries
-scripts/                           exposure pipeline, scoring, data loading and synthetic records
+scripts/                           exposure pipeline, scoring, data loading, synthetic records and maps
 results/                           ward results, scores, query and test outputs
 database/gmt352_noise.dump         complete PostgreSQL/PostGIS database (pg_restore)
 ```
 
-Data credits: Defra, ONS and Ordnance Survey (Open Government Licence; contains OS data © Crown copyright and database right 2026) and © OpenStreetMap contributors (ODbL). Complaint, proposal and decision records used for testing are synthetic.
+Data credits: Defra, ONS, the Care Quality Commission and Ordnance Survey (Open Government Licence; contains OS data © Crown copyright and database right 2026) and © OpenStreetMap contributors (ODbL). Complaint, proposal and decision records used for testing are synthetic.
