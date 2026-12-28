@@ -643,7 +643,7 @@ erDiagram
         bigint grid_id PK
         numeric population
         text population_type
-        Polygon geom
+        MultiPolygon geom
     }
     NoisePolygon {
         bigint polygon_id PK

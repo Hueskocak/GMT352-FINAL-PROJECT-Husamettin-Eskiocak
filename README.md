@@ -80,6 +80,7 @@ docs/figures/                      maps and diagrams of the final report
 docs/diagrams/                     UML use case diagrams (draw.io file and PNG exports)
 sql/                               schema, constraint tests and the six queries
 scripts/                           exposure pipeline, scoring, data loading, synthetic records and maps
+checks/                            independent recalculation and façade sensitivity test
 results/                           ward results, scores, query and test outputs
 database/gmt352_noise.dump         complete PostgreSQL/PostGIS database (pg_restore)
 ```
