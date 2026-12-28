@@ -1,0 +1,53 @@
+official order: ['Hounslow West', 'Heston Central', 'Isleworth', 'Hounslow Heath', 'Cranford']
+
+1. Zero-coded cells inside the wards (share of cells; of the zero cells: estimated E, B, left U)
+  ROAD Lden   building     296 cells (0.1% of all)  END E 23.0%  WHO E 26.0%  U 0.00%  median level 50.4 dB
+  ROAD Lden   other      1,480 cells (0.3% of all)  END E 0.1%  WHO E 0.5%  U 0.00%  median level 40.6 dB
+  ROAD Lnight building   3,270 cells (0.6% of all)  END E 7.4%  WHO E 18.2%  U 0.00%  median level 42.4 dB
+  ROAD Lnight other     14,206 cells (2.5% of all)  END E 0.1%  WHO E 0.8%  U 0.00%  median level 35.8 dB
+  RAIL Lden   building  58,211 cells (10.4% of all)  END E 1.0%  WHO E 1.1%  U 0.00%  median level 40.6 dB
+  RAIL Lden   other    264,469 cells (47.3% of all)  END E 0.0%  WHO E 0.1%  U 0.00%  median level 40.3 dB
+  RAIL Lnight building  68,803 cells (12.3% of all)  END E 0.9%  WHO E 2.1%  U 0.00%  median level 35.5 dB
+  RAIL Lnight other    330,877 cells (59.1% of all)  END E 0.0%  WHO E 0.2%  U 0.00%  median level 35.3 dB
+
+2. Raw criteria (minimum, median, maximum)
+           C1         C2     C3     C4   C5     C6
+min     4.216   4479.881  0.339  0.157  0.0  0.000
+median  6.220   9175.415  0.829  0.525  0.0  0.231
+max     8.318  16030.203  1.000  0.803  2.0  0.560
+
+3. Hybrid weights, 21 combinations: first place ['Hounslow West'] | wards ever in the top five: ['Chiswick Homefields', 'Cranford', 'Heston Central', 'Hounslow Central', 'Hounslow Heath', 'Hounslow West', 'Isleworth']
+   smallest share of fixed weights that keeps the official top five: 0.95
+
+4. Scaling reference: 99th percentile: max rank change 4, top five ['Hounslow West', 'Heston Central', 'Hounslow Heath', 'Cranford', 'Osterley & Spring Grove']; maximum: max rank change 4, top five ['Hounslow West', 'Heston Central', 'Hounslow Heath', 'Cranford', 'Osterley & Spring Grove']; 
+
+5. Spearman correlations of 0.80 or higher: {'C3-C4': 0.93, 'C3-C6': 0.8}
+   Pearson correlation of C3 and C4: 0.95
+   without C1: max rank change 2, top five ['Hounslow West', 'Heston Central', 'Isleworth', 'Hounslow Heath', 'Cranford']
+   without C2: max rank change 4, top five ['Hounslow West', 'Heston Central', 'Isleworth', 'Chiswick Homefields', 'Hounslow Central']
+   without C3: max rank change 2, top five ['Hounslow West', 'Heston Central', 'Isleworth', 'Hounslow Heath', 'Cranford']
+   without C4: max rank change 2, top five ['Hounslow West', 'Heston Central', 'Isleworth', 'Cranford', 'Hounslow Heath']
+   without C5: max rank change 8, top five ['Hounslow West', 'Hounslow Heath', 'Cranford', 'Heston Central', 'Hounslow Central']
+   without C6: max rank change 2, top five ['Hounslow West', 'Heston Central', 'Isleworth', 'Hounslow Heath', 'Cranford']
+
+6. Zero-estimation variants (END Lden E, Lnight E, largest ward U share, borough Lden U share, ranking)
+   official: 20 m maximum    75.3% 48.9% 0.1% 0.0% | max rank change 0, first five same order
+   20 m mean                 75.2% 48.5% 0.1% 0.0% | max rank change 1, first five same order
+   10 m maximum              75.3% 48.8% 0.1% 0.0% | max rank change 1, first five same order
+   30 m maximum              75.4% 49.1% 0.1% 0.0% | max rank change 1, first five same order
+   strict: every estimate U  75.1% 48.5% 81.2% 16.7% | max rank change 1, first five same order
+
+7. Exceptional exposure: population-weighted 99th percentile by source
+   ROAD     Lden   73.8 dB: Chiswick Gunnersbury 473, Chiswick Homefields 340, Hounslow Central 285, Hounslow West 259, Chiswick Riverside 217, Brentford East 199, Hounslow East 193, Brentford West 188, Hounslow Heath 125, Syon & Brentford Lock 93, Osterley & Spring Grove 83, Hanworth Park 67, Heston East 64, Feltham West 59, Heston Central 50, Isleworth 43, Hanworth Village 38, Feltham North 37, Heston West 31, Bedfont 25, Cranford 20
+   RAIL     Lden   65.2 dB: Hounslow Central 695, Chiswick Homefields 419, Chiswick Riverside 313, Chiswick Gunnersbury 294, Feltham West 238, Osterley & Spring Grove 156, Hounslow East 122, Cranford 117, Brentford West 102, Feltham North 100, Syon & Brentford Lock 93, Hounslow West 86, Heston East 63, Heston Central 35, Bedfont 18, Brentford East 16, Hanworth Park 8, Hounslow Heath 8, Isleworth 7
+   AIRCRAFT Lden   65.9 dB: Cranford 2442, Bedfont 201, Heston West 125, Feltham North 65, Hounslow West 53
+   ROAD     Lnight 65.3 dB: Chiswick Gunnersbury 548, Chiswick Homefields 384, Chiswick Riverside 281, Hounslow Central 266, Hounslow West 227, Brentford East 194, Hounslow East 180, Brentford West 176, Hounslow Heath 106, Osterley & Spring Grove 101, Heston East 66, Syon & Brentford Lock 58, Heston Central 57, Feltham West 55, Hanworth Park 47, Isleworth 43, Heston West 42, Cranford 32, Feltham North 13, Hanworth Village 10, Bedfont 8
+   RAIL     Lnight 57.0 dB: Hounslow Central 709, Chiswick Homefields 388, Chiswick Riverside 349, Chiswick Gunnersbury 290, Feltham West 285, Osterley & Spring Grove 152, Cranford 142, Hounslow East 140, Feltham North 102, Hounslow West 94, Heston East 63, Brentford West 48, Heston Central 42, Brentford East 32, Bedfont 29, Hounslow Heath 13, Hanworth Park 8, Isleworth 7
+   AIRCRAFT Lnight 57.8 dB: Cranford 2429, Heston West 196, Bedfont 131, Hounslow West 87, Feltham North 42
+
+8. E/B/U combination rule against every possible completion of U (27 cases)
+   {'E': 19, 'B': 1, 'U': 7}, multiple-source minimum 7 cases, maximum 20 cases, mismatches 0
+
+9. Uniform allocation over every cell of an output area instead of residential buildings
+   Lden E 222,803 (77.3%), Lnight E 50.0%, road Lden 45.4%, two or more sources 24.1%, residents outside building cells 78%
+   max rank change 2, first five same order

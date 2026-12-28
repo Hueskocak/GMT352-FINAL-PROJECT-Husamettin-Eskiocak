@@ -23,6 +23,14 @@ This document reports the Week 3 milestone: the PostgreSQL/PostGIS implementatio
 | 6 | [`sql/02_constraint_tests.sql`](../sql/02_constraint_tests.sql) | Tries 29 permitted and forbidden inserts and rolls them back. |
 | 7 | [`sql/03_queries.sql`](../sql/03_queries.sql) | Runs the six queries. |
 
+The input files are not stored in the repository because of their size. To rerun steps 2–4, download them from the sources under [Real data](#real-data) and arrange them as follows. Steps 6 and 7 need only the dump.
+
+```
+DATA_DIR/raw/   six Defra Round 4 GeoTIFF extracts and facilities.geojson (OpenStreetMap schools)
+DATA_DIR/ons/   hounslow_wards_2022_bfc.geojson, hounslow_oa21.geojson, census2021_ts001_hounslow_oa.csv
+DATA_DIR/osm/   hounslow_buildings.gpkg, hounslow_important_buildings.gpkg (Ordnance Survey, despite the folder name)
+```
+
 The complete database is also available as a PostgreSQL dump, [`database/gmt352_noise.dump`](../database/gmt352_noise.dump) (5.0 MB). To open it:
 
 ```bash
@@ -101,7 +109,7 @@ By source, aircraft exposes more residents than road traffic even in the pandemi
 
 **Q4 · Official and exploratory rankings.** The first-review wards are Hounslow West (89.9), Heston Central (84.3), Isleworth (69.4), Hounslow Heath (68.7) and Cranford (67.0). Equal weights keep the same five wards on top and move no ward by more than one place. Entropy weights give 78.8% of the weight to sensitive facilities, because only four wards contain an exposed hospital or care home, and move Chiswick Homefields from 8th to 4th. This is the instability anticipated in Section 10.4 and supports fixed, approved weights for the official ranking. The governance check confirms that every official score uses an independently approved configuration.
 
-**Q5 · Shared investigations (synthetic).** Eight lead complaints carry one set of findings for 12–15 linked complaints each, every complaint with its own private tracking code and outcome. A spatial join places seven of the eight leads in the 55–65 dB aircraft Lden bands; the Bedfont lead lies outside the mapped aircraft contours. Complaint counts per ward do not enter the official score (BR-25): Feltham North has as many complaints as any ward (20) but ranks 17th.
+**Q5 · Shared investigations (synthetic).** Eight lead complaints carry one set of findings for 12–15 linked complaints each, every complaint with its own private tracking code and outcome. A spatial join places seven of the eight leads in the 55–70 dB aircraft Lden bands; the Bedfont lead lies outside the mapped aircraft contours. Complaint counts per ward do not enter the official score (BR-25): Feltham North has as many complaints as any ward (20) but ranks 17th.
 
 **Q6 · Intervention alternatives (synthetic).** A recursive query reconstructs each proposal's revision history and review trail in Hounslow West and compares alternatives by cost per definite beneficiary. The proposals are synthetic, so the figures demonstrate the workflow rather than a recommendation.
 
@@ -113,7 +121,7 @@ By source, aircraft exposes more residents than road traffic even in the pandemi
 
 ## Method review
 
-After the first run, each methodological choice was tested by changing it and recomputing the ranking. The scripts are deterministic, so every figure below can be reproduced.
+After the first run, each methodological choice was tested by changing it and recomputing the ranking. The scripts are deterministic. [`checks/planned_tests.py`](../checks/planned_tests.py) reproduces the allocation, criterion and sensitivity figures ([output](../results/planned_tests.txt)); the façade test and the recalculation have their own scripts. Only the count of all care homes in the CQC paragraph was a one-off check without a published script.
 
 **Population allocation.** The first run spread residents uniformly over every 10 m cell of an output area, which put 77% of them on roads, railways, parks and gardens. The final run places them in residential buildings (see [changes](#changes-from-the-weeks-12-specification)).
 
@@ -132,13 +140,44 @@ The change lowers road exposure most, as expected, because road cells themselves
 
 **Care sites checked against the CQC register.** The Care Quality Commission lists every regulated care location in England. The check removed two Ordnance Survey sites that are not care homes, which raised Heston Central from 74.3 to 84.3 and moved Chiswick Homefields from 11th to 8th. The first-review wards and their order did not change. The register also lists small residential care homes without nursing, which the specification does not count. Counting them all, located by postcode, would move Isleworth from 3rd to 9th and Osterley & Spring Grove from 7th to 2nd, so the definition of C5 should be agreed with the municipality.
 
-**C3 and C4 overlap.** The day and night exposed shares correlate at r = 0.95. Removing C3 moves no ward by more than two places, so the overlap does not distort the ranking, but together the two criteria count one dimension twice.
+**C3 and C4 overlap.** The day and night exposed shares correlate at r = 0.95 (Spearman 0.93). Removing C3 moves no ward by more than two places, so the overlap does not distort the ranking, but together the two criteria count one dimension twice.
 
 **Effective weights differ from nominal weights.** C1, C2 and C5 are scaled to their 95th percentile, while C3, C4 and C6 enter as raw fractions. As a result C6 never exceeds 5.6 of its 10 points (the highest multiple-source share is 56%) and C3 contributes at least 3.4 points to every ward. The weights in Section 10 therefore describe the maximum contribution of each criterion, not its actual influence.
 
 **Sources are not summed energetically.** A cell is exposed when any single source reaches its threshold, as END reporting does per source. Two sources each just below 55 dB can together exceed it, so combined exposure is a lower estimate.
 
 **Most exposed façade.** END reporting assigns residents the level at the most exposed façade, while this pipeline reads the level at the building cell. Taking the loudest level within 20 m of each building gives an upper estimate: 97.0% of residents at or above 55 dB Lden, 65.8% at or above 50 dB Lnight and 52.5% exposed to two or more sources. The top three wards stay the same; Chiswick Homefields rises from 8th to 4th and Cranford falls to 6th. The official shares are therefore cautious ([script](../checks/facade_sensitivity.py)).
+
+**Zero-coded cells.** Section 1.2 of the specification asked how the estimated levels are distributed. The table covers all cells inside the 22 wards under END; no estimate was left U.
+
+| Source, indicator | Location | Zero-coded cells | Share of all cells | Estimated E | Estimated B | Median estimate |
+|---|---|---:|---:|---:|---:|---:|
+| Road, Lden | Building | 296 | 0.1% | 23.0% | 77.0% | 50.4 dB |
+| Road, Lden | Other | 1,480 | 0.3% | 0.1% | 99.9% | 40.6 dB |
+| Road, Lnight | Building | 3,270 | 0.6% | 7.4% | 92.6% | 42.4 dB |
+| Road, Lnight | Other | 14,206 | 2.5% | 0.1% | 99.9% | 35.8 dB |
+| Rail, Lden | Building | 58,211 | 10.4% | 1.0% | 99.0% | 40.6 dB |
+| Rail, Lden | Other | 264,469 | 47.3% | 0.0% | 100.0% | 40.3 dB |
+| Rail, Lnight | Building | 68,803 | 12.3% | 0.9% | 99.1% | 35.5 dB |
+| Rail, Lnight | Other | 330,877 | 59.1% | 0.0% | 100.0% | 35.3 dB |
+
+Most railway zeros lie far from any railway and take the reporting floor. The estimates matter mainly beside loud roads, where nearly a quarter of the few masked building cells become E for Lden. WHO shares are in the [output](../results/planned_tests.txt).
+
+**Tests planned in Section 10.4.** All tests are exploratory and leave the official ranking unchanged.
+
+| Test | Result |
+|---|---|
+| Raw criteria, minimum / median / maximum | C1 4.2 / 6.2 / 8.3 dB; C2 4,480 / 9,175 / 16,030 residents; C3 0.34 / 0.83 / 1.00; C4 0.16 / 0.53 / 0.80; C5 0 / 0 / 2 sites; C6 0.00 / 0.23 / 0.56 |
+| Hybrid weights, 21 values of α | Hounslow West, Heston Central and Isleworth are the first three in all 21. The official first five hold only for α of 0.95 and 1; for smaller values Chiswick Homefields replaces Cranford. |
+| Scaling by the 99th percentile or the maximum | Largest change four places. Osterley & Spring Grove replaces Isleworth in the first five. |
+| Leaving out one criterion | Two places for C1, C3, C4 or C6, four for C2 and eight for C5. |
+| Spearman correlation of 0.80 or higher | C3–C4 (0.93) and C3–C6 (0.80) |
+| Zero estimation: ring mean, 10 m ring, 30 m ring, every estimate U | Largest change one place; the first five keep their order. The strict variant leaves 16.7% of residents U for Lden, so the estimates add certainty but do not drive the order. |
+| Lower-confidence limit of 1%, 10% or 20% | No effect. The largest unknown share is 0.14%, so no ward would carry the label. |
+| E/B/U rule, 27 combinations | 19 E, 1 B and 7 U, as in the specification, with no mismatch. |
+| Exceptional exposure, 99th percentile | The rule as specified flags almost every ward, because one populated road or rail cell is enough. Only the aircraft cutoff is selective: 2,442 of the residents above 65.9 dB Lden live in Cranford. The rule needs a minimum number of residents, so `extreme_flag` stays `unknown` in the official results. |
+
+Hounslow West is first in every test. **Isleworth's third place is not stable**: it depends on one exposed care site and on the scaling reference.
 
 **Independent recalculation.** A second script with different spatial operations (point-in-polygon joins and nearest-neighbour trees) reproduces every ward rank, every score within 0.01 points and the borough totals within two residents ([script](../checks/independent_recalculation.py)).
 
@@ -151,6 +190,6 @@ The change lowers road exposure most, as expected, because road cells themselves
 - Schools are compared using Lden because Lday rasters were not loaded; they are reported in Q3 and do not enter the score, which uses night exposure of residential care.
 - Complaints, proposals and decisions are synthetic and test the workflow only.
 
-## Next step
+## Final report
 
 The [final report](GMT352_Final_Report.pdf) summarises the whole project in ten pages.

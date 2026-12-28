@@ -107,8 +107,8 @@ Pager usage is off.
        1 | Bedfont          | FIELD-001    | Aircraft events above 70 dB LAmax on arrival |                  15 |                      15 |     13 |                2 |                             
       16 | Hounslow Central | FIELD-002    | (in progress)                                |                  15 |                      15 |      0 |                1 |                           55
       96 | Isleworth        | FIELD-008    | (in progress)                                |                  15 |                      15 |      0 |                2 |                           55
-      45 | Feltham North    | FIELD-004    | (in progress)                                |                  14 |                      14 |      0 |                3 |                           65
       31 | Cranford         | FIELD-003    | Aircraft events above 70 dB LAmax on arrival |                  14 |                      14 |     12 |                2 |                           65
+      45 | Feltham North    | FIELD-004    | (in progress)                                |                  14 |                      14 |      0 |                3 |                           65
       59 | Heston Central   | FIELD-005    | Aircraft events above 70 dB LAmax on arrival |                  13 |                      13 |     10 |                3 |                           55
       72 | Hounslow Heath   | FIELD-006    | (in progress)                                |                  12 |                      12 |      0 |                1 |                           60
       84 | Hounslow West    | FIELD-007    | Aircraft events above 70 dB LAmax on arrival |                  12 |                      12 |     10 |                2 |                           60
@@ -121,7 +121,7 @@ Pager usage is off.
  Hounslow Central |         20 |           61.8
  Isleworth        |         20 |           69.4
  Hounslow Heath   |         19 |           68.7
- Heston Central   |         17 |           84.3
+ Bedfont          |         17 |           33.3
 
 
 === Q6 · Intervention alternatives and revision trace, Hounslow West ===
